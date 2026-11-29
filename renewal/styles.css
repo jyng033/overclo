@@ -1350,10 +1350,15 @@ img {
     padding-top: 56px;
     padding-bottom: 56px;
     gap: 48px;
+    scroll-margin-top: 56px;
   }
 
   .home-contact__intro {
     gap: 36px;
+  }
+
+  .home-contact__form {
+    scroll-margin-top: 112px;
   }
 
   .home-contact__intro p,
