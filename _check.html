@@ -517,7 +517,7 @@ h1,h2,h3,h4{font-weight:500;letter-spacing:-.035em}
 .form__status.is-error{color:#d81b60}
 .form__fine{margin-top:4px;font-size:11px;line-height:1.7;color:var(--muted)}
 
-.success{display:none;border:1px solid var(--ink);border-radius:2px;padding:clamp(28px,3.4vw,44px)}
+.success{display:none;grid-column:1 / -1;border:1px solid var(--ink);border-radius:2px;padding:clamp(28px,3.4vw,44px)}
 .success.is-on{display:block}
 .success__mark{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid var(--ink);border-radius:50%;color:var(--ink);margin-bottom:20px}
 .success__mark svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.6}
@@ -629,19 +629,13 @@ h1,h2,h3,h4{font-weight:500;letter-spacing:-.035em}
   .problem__answer{grid-template-columns:44px minmax(0,1fr)}
   .services{grid-template-columns:repeat(2,minmax(0,1fr))}
   .service{min-height:170px}
-  .gallery__col--a,.gallery__col--b{grid-column:1 / -1;padding-top:0}
-  .gallery__col--b{display:grid;grid-template-columns:1fr 1fr;gap:24px 16px;margin-top:8px}
-  .gallery__col--b .work:first-child{grid-column:1 / -1}
-  .gallery__col--b .work:first-child .work__media{aspect-ratio:4/3}
-  .gallery__col--a .work__media{aspect-ratio:4/3}
-  .gallery__col--b .work__media{aspect-ratio:3/4}
-  .gallery__col{display:flex;flex-direction:column}
-  .gallery__col--a{display:flex}
-  .gallery__col--b{gap:24px}
+  .gallery{grid-template-columns:1fr;gap:clamp(22px,3vw,34px)}
+  .gallery__col{grid-column:1 / -1;padding-top:0;gap:clamp(22px,3vw,34px)}
+  .gallery__col--b{padding-top:0}
+  .gallery__col--b .work__media{aspect-ratio:4/3}
   .index ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
   .index li:nth-child(4){border-left:0}
   .index li:nth-child(n+4){border-top:1px solid var(--rule-soft)}
-  .hero__meta{gap:14px 18px}
   .steps{grid-template-columns:1fr 1fr}
   .step{border-top:1px solid var(--rule);border-right:0;padding-left:0}
   .step:nth-child(1),.step:nth-child(2){border-top:0}
@@ -664,8 +658,6 @@ h1,h2,h3,h4{font-weight:500;letter-spacing:-.035em}
   .problem__rows{margin-top:26px}
   .services{grid-template-columns:1fr}
   .service{min-height:0;padding:20px 18px}
-  .gallery__col--b{grid-template-columns:1fr;gap:26px}
-  .gallery__col--b .work:first-child{grid-column:auto}
   .tabs{gap:0 24px}
   .form__row{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr}
