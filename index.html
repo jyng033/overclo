@@ -359,6 +359,7 @@
                 <li id="homeContactNumber">010-9845-5101 (문자전용)</li>
                 <li id="homeContactEmail">Overclo51@gmail.com</li>
               </ul>
+              <small class="home-contact__copy-hint">문자·이메일 앱이 열리지 않으면 위 번호나 주소를 복사해 주세요.</small>
             </div>
           </div>
 
@@ -688,6 +689,17 @@
       <span class="floating-kakao__label">카톡문의</span>
       <span class="floating-kakao__icon" aria-hidden="true"></span>
     </a>
+    <script>
+      (() => {
+        if (!("IntersectionObserver" in window)) return;
+        const floatingKakao = document.querySelector(".floating-kakao");
+        const contact = document.getElementById("contact");
+        const observer = new IntersectionObserver(([entry]) => {
+          floatingKakao.classList.toggle("floating-kakao--contact-visible", entry.isIntersecting);
+        });
+        observer.observe(contact);
+      })();
+    </script>
     <div class="custom-cursor"></div>
     <script src="/renewal/cursor.js"></script>
   </body>

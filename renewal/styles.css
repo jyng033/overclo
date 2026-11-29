@@ -784,6 +784,19 @@ img {
   font: 400 14px/1.55 "Noto Sans KR", sans-serif;
 }
 
+.home-contact__copy-hint {
+  display: none;
+  margin-top: 6px;
+  color: var(--navy);
+  font: 400 13px/1.5 "Noto Sans KR", sans-serif;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home-contact__copy-hint {
+    display: block;
+  }
+}
+
 .home-contact__form {
   width: 100%;
   display: flex;
@@ -1175,6 +1188,18 @@ img {
 }
 
 @media (max-width: 640px) {
+  .site > .header .nav {
+    gap: 8px;
+  }
+
+  .site > .header .nav a {
+    font-size: clamp(13px, 4vw, 15px);
+  }
+
+  .floating-kakao--contact-visible {
+    display: none;
+  }
+
   .statement,
   .section-heading,
   .center-action,
