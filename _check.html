@@ -638,9 +638,10 @@ h1,h2,h3,h4{font-weight:500;letter-spacing:-.035em}
   .gallery__col{display:flex;flex-direction:column}
   .gallery__col--a{display:flex}
   .gallery__col--b{gap:24px}
-  .index ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .index ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
   .index li:nth-child(4){border-left:0}
   .index li:nth-child(n+4){border-top:1px solid var(--rule-soft)}
+  .hero__meta{gap:14px 18px}
   .steps{grid-template-columns:1fr 1fr}
   .step{border-top:1px solid var(--rule);border-right:0;padding-left:0}
   .step:nth-child(1),.step:nth-child(2){border-top:0}
@@ -652,6 +653,12 @@ h1,h2,h3,h4{font-weight:500;letter-spacing:-.035em}
   .toast{bottom:88px}
 }
 @media (max-width:620px){
+  .index{border-bottom:1px solid var(--rule)}
+  .index ul{display:flex;justify-content:space-between;border-top:0}
+  .index li{border:0;flex:1}
+  .index a{padding:14px 0!important;justify-content:center;font-size:11.5px}
+  .index a svg{display:none}
+  .hero__meta{grid-template-columns:1fr;gap:12px}
   .sec-head{grid-template-columns:1fr;gap:14px}
   .sec-head__num{padding-top:0}
   .problem__rows{margin-top:26px}
