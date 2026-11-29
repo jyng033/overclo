@@ -170,7 +170,7 @@
     <link rel="stylesheet" href="/renewal/styles.css" />
   </head>
   <body>
-    <div class="site">
+    <div class="site site--sticky-hero">
       <header class="header">
         <a class="brand" href="/" aria-label="Overclo Studio home">
           <img class="brand__mark" src="/renewal/re_img/%EB%A1%9C%EA%B3%A0%EB%AA%A8%EC%96%91@300x-8.png" alt="" />
@@ -297,38 +297,42 @@
         </section>
 
         <section class="services" aria-label="Services">
-          <a class="service-card" href="/portfolio.html?tab=web" aria-label="홈페이지 제작 포트폴리오 보기">
+          <a class="service-card service-card--web" href="/portfolio.html?tab=web" aria-label="홈페이지 제작 포트폴리오 보기">
             <img class="service-card__image service-card__image--default" src="/renewal/re_img/홈페이지.jpg" alt="홈페이지 제작" />
             <img class="service-card__image service-card__image--hover" src="/renewal/re_img/홈페이지_호버.jpg" alt="" aria-hidden="true" />
+            <span class="service-card__center" aria-hidden="true"></span>
           </a>
-          <a class="service-card" href="/portfolio.html?tab=detail" aria-label="상세페이지 제작 포트폴리오 보기">
+          <a class="service-card service-card--detail" href="/portfolio.html?tab=detail" aria-label="상세페이지 제작 포트폴리오 보기">
             <img class="service-card__image service-card__image--default" src="/renewal/re_img/상세페이지.jpg" alt="상세페이지 제작" />
             <img class="service-card__image service-card__image--hover" src="/renewal/re_img/상세페이지_호버.jpg" alt="" aria-hidden="true" />
+            <span class="service-card__center" aria-hidden="true"></span>
           </a>
-          <a class="service-card" href="/portfolio.html?tab=packaging" aria-label="패키지·카달로그 제작 포트폴리오 보기">
+          <a class="service-card service-card--packaging" href="/portfolio.html?tab=packaging" aria-label="패키지·카달로그 제작 포트폴리오 보기">
             <img class="service-card__image service-card__image--default" src="/renewal/re_img/카달로그.jpg" alt="패키지·카달로그 제작" />
-            <img class="service-card__image service-card__image--hover" src="/renewal/re_img/카달로그_호버.jpg" alt="" aria-hidden="true" />
+            <img class="service-card__image service-card__image--hover service-card__image--left" src="/renewal/re_img/카달로그_호버.jpg" alt="" aria-hidden="true" />
+            <img class="service-card__image service-card__image--hover service-card__image--right" src="/renewal/re_img/카달로그_호버.jpg" alt="" aria-hidden="true" />
+            <span class="service-card__center" aria-hidden="true"></span>
           </a>
         </section>
 
         <section class="tags" aria-label="Service tags">
           <div class="tag-row">
-            <a href="/portfolio">#반응형 홈페이지</a>
-            <a href="/portfolio">#모바일 최적화</a>
-            <a href="/portfolio">#아임웹</a>
-            <a href="/portfolio">#카페24</a>
+            <a href="/portfolio"><span class="tag-label">#반응형 홈페이지</span></a>
+            <a href="/portfolio"><span class="tag-label">#모바일 최적화</span></a>
+            <a href="/portfolio"><span class="tag-label">#아임웹</span></a>
+            <a href="/portfolio"><span class="tag-label">#카페24</span></a>
           </div>
           <div class="tag-row tag-row--offset">
-            <a href="/portfolio">#홈페이지제작 </a>
-            <a href="/portfolio">#제품 브랜딩</a>
-            <a href="/portfolio">#상세페이지</a>
-            <a href="/portfolio">#홈페이지형 블로그</a>
-            <a href="/portfolio">#패키지 디자인</a>
+            <a href="/portfolio"><span class="tag-label">#홈페이지제작</span></a>
+            <a href="/portfolio"><span class="tag-label">#제품 브랜딩</span></a>
+            <a href="/portfolio"><span class="tag-label">#상세페이지</span></a>
+            <a href="/portfolio"><span class="tag-label">#홈페이지형 블로그</span></a>
+            <a href="/portfolio"><span class="tag-label">#패키지 디자인</span></a>
           </div>
           <div class="tag-row">
-            <a href="/portfolio">#광고영상, ai영상</a>
-            <a href="/portfolio">#블로그체험단</a>
-            <a href="/portfolio">#웹앱/모바일앱 제작</a>
+            <a href="/portfolio"><span class="tag-label">#광고영상, ai영상</span></a>
+            <a href="/portfolio"><span class="tag-label">#블로그체험단</span></a>
+            <a href="/portfolio"><span class="tag-label">#웹앱/모바일앱 제작</span></a>
           </div>
         </section>
 
@@ -465,34 +469,74 @@
       (() => {
         const hero = document.querySelector(".hero");
         const sticky = document.querySelector(".hero__sticky");
+        const orb = document.querySelector(".hero__orb");
 
-        if (!hero || !sticky) return;
+        if (!hero || !sticky || !orb) return;
 
-        let ticking = false;
-        const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+        const mobile = window.matchMedia("(max-width: 640px)");
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        let heroStart = 0;
+        let scrollRange = 1;
+        let travel = 0;
+        let displayedProgress = 0;
+        let frame = 0;
+        let previousTime = null;
 
-        const updateHeroOrb = () => {
-          const rect = hero.getBoundingClientRect();
-          const scrollRange = Math.max(hero.offsetHeight - sticky.offsetHeight, 1);
-          const progress = clamp(-rect.top / scrollRange, 0, 1);
-          const moveY = progress * sticky.offsetHeight * 0.66;
-          const opacity = 1 - progress * 0.65;
+        const measureHero = () => {
+          const stickyHeight = sticky.offsetHeight;
+          heroStart = hero.getBoundingClientRect().top + window.scrollY;
+          scrollRange = Math.max(hero.offsetHeight - stickyHeight, 1);
+          travel = stickyHeight * 0.66;
+        };
 
-          hero.classList.toggle("hero--released", progress >= 1);
-          hero.style.setProperty("--orb-y", `${moveY}px`);
-          hero.style.setProperty("--orb-pink-opacity", opacity.toFixed(3));
-          ticking = false;
+        const getTargetProgress = () => {
+          if (reducedMotion.matches) return 0;
+          return Math.min(1, Math.max(0, (window.scrollY - heroStart) / scrollRange));
+        };
+
+        const drawOrb = () => {
+          orb.style.setProperty("--orb-y", `${displayedProgress * travel}px`);
+          orb.style.setProperty("--orb-pink-opacity", `${1 - displayedProgress * 0.65}`);
+        };
+
+        const updateHeroOrb = (time) => {
+          const target = getTargetProgress();
+          const difference = target - displayedProgress;
+
+          if (reducedMotion.matches || Math.abs(difference) * travel <= 0.5) {
+            displayedProgress = target;
+            drawOrb();
+            frame = 0;
+            previousTime = null;
+            return;
+          }
+
+          const elapsed = previousTime === null ? 1000 / 60 : time - previousTime;
+          const smoothingTime = mobile.matches ? 40 : 50;
+          displayedProgress += difference * (1 - Math.exp(-elapsed / smoothingTime));
+          drawOrb();
+          previousTime = time;
+          frame = requestAnimationFrame(updateHeroOrb);
         };
 
         const requestUpdate = () => {
-          if (ticking) return;
-          ticking = true;
-          requestAnimationFrame(updateHeroOrb);
+          if (!frame) frame = requestAnimationFrame(updateHeroOrb);
         };
 
-        updateHeroOrb();
+        const syncHero = () => {
+          measureHero();
+          displayedProgress = getTargetProgress();
+          drawOrb();
+        };
+
+        syncHero();
         window.addEventListener("scroll", requestUpdate, { passive: true });
-        window.addEventListener("resize", requestUpdate);
+        window.addEventListener("resize", () => {
+          measureHero();
+          requestUpdate();
+        });
+        window.addEventListener("pageshow", syncHero);
+        reducedMotion.addEventListener("change", requestUpdate);
       })();
 
       (() => {
@@ -605,69 +649,105 @@
     </script>
     <script>
       (() => {
-        const tagSection = document.querySelector('.tags');
-        const tags = [...document.querySelectorAll('.tag-row a')];
-        const canRepel = window.matchMedia('(hover: hover) and (pointer: fine)');
-        if (!tagSection || !tags.length || !canRepel.matches) return;
+        if (!('IntersectionObserver' in window)) return;
 
-        const radius = 170;
-        const strength = 34;
-        let pointerX = 0;
-        let pointerY = 0;
-        let isInside = false;
-        let ticking = false;
+        const question = document.querySelector('.why__question');
+        const cardCenters = [...document.querySelectorAll('.service-card__center')];
+        const touchInput = window.matchMedia('(hover: none), (pointer: coarse)');
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-        const resetTags = () => {
-          tags.forEach(tag => {
-            tag.style.setProperty('--repel-x', '0px');
-            tag.style.setProperty('--repel-y', '0px');
-          });
+        const revealObserver = new IntersectionObserver(([entry]) => {
+          if (entry.intersectionRatio < 0.12) return;
+          question.dataset.reveal = 'visible';
+          revealObserver.unobserve(question);
+        }, { threshold: 0.12 });
+
+        const syncQuestionReveal = () => {
+          if (question.dataset.reveal === 'visible') return;
+          if (reducedMotion.matches) {
+            delete question.dataset.reveal;
+            revealObserver.unobserve(question);
+          } else {
+            question.dataset.reveal = 'pending';
+            revealObserver.observe(question);
+          }
         };
 
-        const updateTags = () => {
-          ticking = false;
-          if (!isInside) {
-            resetTags();
+        let previewObserver;
+        const syncTouchPreviews = () => {
+          previewObserver?.disconnect();
+          if (!touchInput.matches || reducedMotion.matches) {
+            cardCenters.forEach(center => center.parentElement.classList.remove('is-previewing'));
             return;
           }
 
-          tags.forEach(tag => {
-            const rect = tag.getBoundingClientRect();
-            const centerX = rect.left + rect.width / 2;
-            const centerY = rect.top + rect.height / 2;
-            const dx = centerX - pointerX;
-            const dy = centerY - pointerY;
+          // Watch the center of each card inside a band around the viewport midpoint.
+          const inset = Math.max(0, Math.round(window.innerHeight / 2 - 96));
+          previewObserver = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+              entry.target.parentElement.classList.toggle('is-previewing', entry.isIntersecting);
+            });
+          }, { rootMargin: `-${inset}px 0px` });
+          cardCenters.forEach(center => previewObserver.observe(center));
+        };
+
+        touchInput.addEventListener('change', syncTouchPreviews);
+        reducedMotion.addEventListener('change', () => {
+          syncQuestionReveal();
+          syncTouchPreviews();
+        });
+        window.addEventListener('resize', () => {
+          if (touchInput.matches && !reducedMotion.matches) syncTouchPreviews();
+        });
+        syncQuestionReveal();
+        syncTouchPreviews();
+      })();
+    </script>
+    <script>
+      (() => {
+        const tagSection = document.querySelector('.tags');
+        const labels = [...tagSection.querySelectorAll('.tag-label')];
+        const canRepel = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+        const radius = 130;
+        const strength = 14;
+        let pointer;
+        let frame = 0;
+
+        const updateTags = () => {
+          frame = 0;
+          const offsets = labels.map(label => {
+            const link = label.parentElement;
+            if (!pointer || link.contains(pointer.target)) return [0, 0];
+
+            const rect = link.getBoundingClientRect();
+            const dx = rect.left + rect.width / 2 - pointer.clientX;
+            const dy = rect.top + rect.height / 2 - pointer.clientY;
             const distance = Math.hypot(dx, dy);
-
-            if (!distance || distance > radius) {
-              tag.style.setProperty('--repel-x', '0px');
-              tag.style.setProperty('--repel-y', '0px');
-              return;
-            }
-
+            if (!distance || distance >= radius) return [0, 0];
             const force = (1 - distance / radius) * strength;
-            tag.style.setProperty('--repel-x', `${(dx / distance) * force}px`);
-            tag.style.setProperty('--repel-y', `${(dy / distance) * force}px`);
+            return [(dx / distance) * force, (dy / distance) * force];
+          });
+          labels.forEach((label, i) => {
+            const [x, y] = offsets[i];
+            label.style.setProperty('--repel-x', `${x}px`);
+            label.style.setProperty('--repel-y', `${y}px`);
           });
         };
 
-        const requestUpdate = () => {
-          if (ticking) return;
-          ticking = true;
-          requestAnimationFrame(updateTags);
+        const resetTags = () => {
+          pointer = null;
+          if (!frame) frame = requestAnimationFrame(updateTags);
         };
 
         tagSection.addEventListener('pointermove', event => {
-          pointerX = event.clientX;
-          pointerY = event.clientY;
-          isInside = true;
-          requestUpdate();
+          if (!canRepel.matches || event.pointerType === 'touch') return;
+          pointer = event;
+          if (!frame) frame = requestAnimationFrame(updateTags);
         });
 
-        tagSection.addEventListener('pointerleave', () => {
-          isInside = false;
-          requestUpdate();
-        });
+        tagSection.addEventListener('pointerleave', resetTags);
+        tagSection.addEventListener('pointercancel', resetTags);
+        canRepel.addEventListener('change', resetTags);
       })();
     </script>
     <a class="floating-kakao" href="https://open.kakao.com/o/sYtrPnxf" target="_blank" rel="noopener" aria-label="카톡문의">
