@@ -1,0 +1,1720 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>무료 상담 | 오버클로 스튜디오</title>
+
+<!-- 광고 전용 랜딩: 검색 노출 차단 (기획안 B. 페이지 공통 스펙) -->
+<meta name="robots" content="noindex, nofollow" />
+<meta name="description" content="홈페이지·상세페이지·브랜딩·영상까지. 안팔리는 디자인은 만들지 않습니다. 오버클로 스튜디오 무료 디자인 상담." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="안팔리는 디자인은 만들지 않습니다 | 오버클로 스튜디오" />
+<meta property="og:description" content="홈페이지·상세페이지·브랜딩·영상까지, 기획부터 제작·관리까지 직접 합니다." />
+<meta property="og:image" content="https://www.overclo.com/renewal/re_img/대표1.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/png" href="/renewal/re_img/파비콘2.png" />
+<link rel="apple-touch-icon" href="/renewal/re_img/파비콘2.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+<style>
+/* =========================================================
+   Overclo Studio — 광고 랜딩 시안 v1 (landing-draft.html)
+   브랜드 토큰은 renewal/global.css 기준
+   ========================================================= */
+:root{
+  --pink:#ff2684;
+  --pink-dark:#e01a70;
+  --navy:#000b30;
+  --ink:#0a0f1f;
+  --gray:#6b7280;
+  --line:#e6e6ea;
+  --soft:#f6f6f8;
+  --kakao:#fee500;
+  --radius:4px;
+  --pad:clamp(20px,5vw,72px);
+  --maxw:1240px;
+  --header-h:64px;
+  --shadow-sm:0 2px 10px rgba(0,11,48,.06);
+  --shadow-md:0 18px 50px rgba(0,11,48,.12);
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:#fff;
+  color:var(--navy);
+  font-family:"Inter","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  word-break:keep-all;
+  overflow-x:hidden;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+section[id],div[id="contact"]{scroll-margin-top:calc(var(--header-h) + 12px)}
+
+/* ---------- Typography ---------- */
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  margin:0 0 14px;
+  font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--pink);
+}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--pink);display:block}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(38px,5.6vw,82px);line-height:1.02;letter-spacing:-.035em;font-weight:900}
+h2{font-size:clamp(27px,3.4vw,48px);line-height:1.14;letter-spacing:-.03em;font-weight:900}
+h3{font-size:clamp(18px,1.5vw,22px);line-height:1.35;letter-spacing:-.02em;font-weight:800}
+.lead{font-size:clamp(15px,1.15vw,18px);line-height:1.7;color:#4a5168}
+.pink{color:var(--pink)}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:50px;padding:0 26px;
+  border:1px solid transparent;border-radius:var(--radius);
+  font-family:"Noto Sans KR","Inter",sans-serif;
+  font-size:16px;font-weight:700;letter-spacing:-.02em;
+  cursor:pointer;transition:background .25s var(--ease),color .25s var(--ease),transform .25s var(--ease),box-shadow .25s var(--ease);
+  white-space:nowrap;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn--pink{background:var(--pink);color:#fff;box-shadow:0 8px 22px rgba(255,38,132,.28)}
+.btn--pink:hover{background:var(--pink-dark)}
+.btn--navy{background:var(--navy);color:#fff}
+.btn--navy:hover{background:#001a52}
+.btn--ghost{background:#fff;color:var(--navy);border-color:var(--navy)}
+.btn--ghost:hover{background:var(--navy);color:#fff}
+.btn--kakao{background:var(--kakao);color:#3a1d1d;border-color:transparent}
+.btn--kakao:hover{background:#f5dc00}
+.btn--white{background:#fff;color:var(--navy)}
+.btn--block{width:100%}
+.btn svg{width:18px;height:18px;flex:0 0 auto}
+
+/* ---------- Header ---------- */
+.header{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  height:var(--header-h);
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:0 clamp(16px,3.4vw,40px);
+  background:rgba(255,255,255,.86);
+  -webkit-backdrop-filter:saturate(180%) blur(12px);
+  backdrop-filter:saturate(180%) blur(12px);
+  border-bottom:1px solid rgba(0,11,48,.07);
+}
+.brand{display:flex;align-items:center;gap:8px;min-width:0}
+.brand__mark{width:26px;height:26px;flex:0 0 auto}
+.brand__name{
+  font-size:18px;font-weight:800;letter-spacing:-.05em;color:var(--pink);line-height:1;white-space:nowrap;
+}
+.header__actions{display:flex;align-items:center;gap:8px}
+.header__kakao{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:44px;height:44px;border-radius:var(--radius);
+  background:var(--kakao);color:#3a1d1d;
+  transition:transform .2s var(--ease);
+}
+.header__kakao:hover{transform:translateY(-2px)}
+.header__kakao svg{width:20px;height:20px}
+.header .btn{min-height:42px;padding:0 18px;font-size:15px}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;
+  padding:calc(var(--header-h) + clamp(38px,5vw,72px)) 0 clamp(48px,6vw,84px);
+  background:
+    radial-gradient(760px 520px at 88% 8%,rgba(255,38,132,.13),transparent 70%),
+    radial-gradient(600px 500px at 6% 96%,rgba(255,38,132,.06),transparent 70%),
+    #fff;
+  overflow:hidden;
+}
+.hero__inner{
+  display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);
+  align-items:center;gap:clamp(24px,4vw,64px);
+}
+.hero__badge{
+  display:inline-flex;align-items:center;gap:8px;
+  margin-bottom:clamp(16px,2vw,24px);
+  padding:7px 14px 7px 10px;
+  border:1px solid rgba(255,38,132,.3);border-radius:999px;
+  background:rgba(255,38,132,.07);
+  color:var(--pink-dark);
+  font-size:13px;font-weight:800;letter-spacing:-.01em;
+}
+.hero__badge i{
+  width:7px;height:7px;border-radius:50%;background:var(--pink);
+  box-shadow:0 0 0 0 rgba(255,38,132,.5);
+  animation:pulse 2.4s infinite;
+}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(255,38,132,.45)}
+  70%{box-shadow:0 0 0 9px rgba(255,38,132,0)}
+  100%{box-shadow:0 0 0 0 rgba(255,38,132,0)}
+}
+.hero h1 .line{display:block}
+.hero__sub{margin-top:clamp(18px,2vw,26px);max-width:30em;font-size:clamp(15px,1.2vw,19px);line-height:1.7;color:#39405a;font-weight:500}
+.hero__sub strong{font-weight:800;color:var(--navy)}
+.hero__cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(24px,2.6vw,34px)}
+.hero__meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin:clamp(22px,2.4vw,30px) 0 0;padding:0;list-style:none}
+.hero__meta li{position:relative;padding-left:16px;font-size:14px;font-weight:600;color:#5a6178}
+.hero__meta li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--pink)}
+.hero__visual{position:relative;isolation:isolate}
+.hero__orb{
+  position:absolute;z-index:-1;
+  right:-8%;top:-14%;width:clamp(240px,34vw,460px);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,#ff5fa2,var(--pink) 62%,#d4146c);
+  filter:blur(1px);opacity:.95;
+}
+.hero__shot{
+  position:relative;
+  border-radius:6px;overflow:hidden;
+  box-shadow:var(--shadow-md);
+  background:var(--soft);
+  aspect-ratio:4/5;
+}
+.hero__shot img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.hero__chip{
+  position:absolute;left:-14px;bottom:22px;
+  display:flex;flex-direction:column;align-items:flex-start;gap:2px;
+  padding:12px 16px;border-radius:var(--radius);
+  background:#fff;box-shadow:var(--shadow-md);
+  font-size:13px;font-weight:800;letter-spacing:-.02em;
+}
+.hero__chip span{color:var(--pink)}
+.hero__chip small{display:block;font-size:11px;font-weight:600;color:var(--gray);letter-spacing:0}
+
+/* ---------- Marquee ---------- */
+.marquee{
+  display:flex;overflow:hidden;
+  background:var(--pink);color:#fff;
+  padding:12px 0;user-select:none;
+}
+.marquee__track{display:flex;flex:0 0 auto;gap:28px;padding-right:28px;animation:slide 26s linear infinite}
+.marquee span{font-size:clamp(18px,2vw,26px);font-weight:900;letter-spacing:-.02em;white-space:nowrap;opacity:.95}
+.marquee span::after{content:"✳";margin-left:28px;font-size:.8em;opacity:.7}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+
+/* ---------- Section base ---------- */
+.section{padding:clamp(56px,7vw,104px) 0}
+.section--soft{background:var(--soft)}
+.section--navy{background:var(--navy);color:#fff}
+.section--navy .lead{color:rgba(255,255,255,.72)}
+.section__head{max-width:760px}
+.section__head h2{margin-bottom:14px}
+.section__head .lead{max-width:56ch}
+.section__head--center{margin:0 auto;text-align:center}
+.section__head--center .lead{margin:0 auto}
+
+/* ---------- Problem ---------- */
+.problem__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(28px,3.4vw,44px)}
+.problem__card{
+  position:relative;
+  padding:26px 24px 28px;
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s var(--ease);
+}
+.problem__card:hover{transform:translateY(-4px);border-color:rgba(255,38,132,.4);box-shadow:var(--shadow-sm)}
+.problem__num{display:block;margin-bottom:14px;font-size:13px;font-weight:900;letter-spacing:.1em;color:var(--pink)}
+.problem__card p{font-size:clamp(16px,1.35vw,19px);font-weight:700;line-height:1.5;letter-spacing:-.02em}
+.problem__answer{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;
+  margin-top:clamp(24px,3vw,36px);padding-top:clamp(24px,3vw,36px);
+  border-top:1px solid var(--line);
+}
+.problem__answer strong{font-size:clamp(20px,2.3vw,32px);font-weight:900;letter-spacing:-.03em;line-height:1.3}
+.problem__answer span{font-size:15px;color:var(--gray);font-weight:500}
+
+/* ---------- Services ---------- */
+.services{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
+  margin-top:clamp(28px,3.4vw,44px);
+}
+.service{
+  position:relative;display:flex;flex-direction:column;gap:8px;
+  padding:24px 22px;text-align:left;
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  cursor:pointer;
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .25s var(--ease),background .25s var(--ease);
+}
+.service:hover{transform:translateY(-3px);border-color:var(--navy);box-shadow:var(--shadow-sm)}
+.service__name{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:clamp(16px,1.3vw,19px);font-weight:800;letter-spacing:-.03em;line-height:1.35}
+.service__name svg{width:16px;height:16px;flex:0 0 auto;color:#c3c6d2;transition:transform .25s var(--ease),color .25s var(--ease)}
+.service:hover .service__name svg{transform:translate(2px,-2px);color:var(--pink)}
+.service__desc{font-size:14px;line-height:1.6;color:var(--gray);letter-spacing:-.01em}
+.service.is-selected{background:rgba(255,38,132,.06);border-color:var(--pink)}
+.service.is-selected .service__name svg{color:var(--pink)}
+.services__hint{margin-top:16px;font-size:13px;color:var(--gray)}
+.services__hint b{color:var(--pink)}
+
+/* ---------- Why ---------- */
+.why{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(28px,4vw,64px);align-items:start}
+.why__list{display:grid;gap:0;margin:0;padding:0;list-style:none;border-top:1px solid rgba(255,255,255,.16)}
+.why__item{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.16)}
+.why__item b{font-size:12px;font-weight:900;letter-spacing:.14em;color:var(--pink);padding-top:.45em}
+.why__item h3{color:#fff;margin-bottom:6px}
+.why__item p{font-size:14.5px;line-height:1.65;color:rgba(255,255,255,.68)}
+.why__sticky{position:sticky;top:calc(var(--header-h) + 24px)}
+
+/* ---------- Portfolio ---------- */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(24px,3vw,36px)}
+.tab{
+  min-height:44px;padding:0 20px;
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  font-size:15px;font-weight:700;letter-spacing:-.02em;color:#4a5168;
+  cursor:pointer;transition:all .22s var(--ease);
+}
+.tab:hover{border-color:var(--navy);color:var(--navy)}
+.tab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;
+  margin-top:22px;
+}
+.grid[hidden]{display:none}
+.work{
+  position:relative;display:block;width:100%;padding:0;border:0;background:var(--soft);
+  border-radius:var(--radius);overflow:hidden;cursor:zoom-in;text-align:left;
+}
+.work__media{display:block;position:relative;aspect-ratio:4/3;overflow:hidden}
+.work__media img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .6s var(--ease)}
+.work:hover .work__media img{transform:scale(1.045)}
+.work__meta{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 14px;background:#fff;border-top:1px solid var(--line);
+}
+.work__meta strong{min-width:0;font-size:14px;font-weight:800;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.work__meta span{font-size:11px;font-weight:700;color:var(--pink);letter-spacing:.02em;flex:0 0 auto}
+.work__zoom{
+  position:absolute;right:10px;top:10px;
+  display:inline-flex;align-items:center;justify-content:center;
+  width:32px;height:32px;border-radius:50%;
+  background:rgba(0,11,48,.72);color:#fff;opacity:0;transform:scale(.9);
+  transition:opacity .25s var(--ease),transform .25s var(--ease);
+}
+.work:hover .work__zoom,.work:focus-visible .work__zoom{opacity:1;transform:scale(1)}
+.work__zoom svg{width:15px;height:15px}
+.portfolio__foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:26px}
+
+/* ---------- Process ---------- */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:clamp(28px,3.4vw,44px);counter-reset:step}
+.step{position:relative;padding:0 16px 0 0}
+.step::before{
+  content:"";position:absolute;left:0;top:9px;right:0;height:1px;background:var(--line);
+}
+.step:last-child::before{display:none}
+.step__dot{
+  position:relative;display:flex;align-items:center;justify-content:center;
+  width:20px;height:20px;border-radius:50%;background:#fff;border:1px solid var(--pink);color:var(--pink);
+  font-size:10px;font-weight:900;
+}
+.step__dot::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--pink)}
+.step h3{margin:16px 0 6px;font-size:16px}
+.step p{font-size:13.5px;line-height:1.6;color:var(--gray)}
+
+/* ---------- Trust ---------- */
+.trust{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:12px;margin-top:clamp(26px,3vw,38px)}
+.trust__card{padding:clamp(22px,2.6vw,34px);background:#fff;border:1px solid var(--line);border-radius:var(--radius)}
+.trust__card h3{margin-bottom:16px;font-size:15px;letter-spacing:.02em;color:var(--gray);font-weight:800;text-transform:uppercase}
+.trust__table{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;margin:0;font-size:14.5px}
+.trust__table dt{color:var(--gray);font-weight:600;white-space:nowrap}
+.trust__table dd{margin:0;font-weight:700;letter-spacing:-.01em}
+.trust__promise{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.trust__promise li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;font-weight:600;line-height:1.6}
+.trust__promise svg{width:20px;height:20px;flex:0 0 auto;color:var(--pink);margin-top:2px}
+.trust__promise small{display:block;font-size:13px;font-weight:500;color:var(--gray);line-height:1.6}
+
+/* ---------- FAQ ---------- */
+.faq{margin-top:clamp(24px,3vw,36px);border-top:1px solid var(--line)}
+.faq__item{border-bottom:1px solid var(--line)}
+.faq__q{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;
+  min-height:64px;padding:18px 4px;
+  background:none;border:0;text-align:left;cursor:pointer;
+  font-size:clamp(15px,1.35vw,18px);font-weight:800;letter-spacing:-.02em;line-height:1.45;
+}
+.faq__q span.q{color:var(--pink);margin-right:10px;font-weight:900}
+.faq__icon{position:relative;width:20px;height:20px;flex:0 0 auto}
+.faq__icon::before,.faq__icon::after{
+  content:"";position:absolute;left:50%;top:50%;background:var(--navy);transform:translate(-50%,-50%);
+  transition:transform .3s var(--ease),opacity .3s var(--ease);
+}
+.faq__icon::before{width:14px;height:2px}
+.faq__icon::after{width:2px;height:14px}
+.faq__q[aria-expanded="true"] .faq__icon::after{transform:translate(-50%,-50%) rotate(90deg);opacity:0}
+.faq__a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .34s var(--ease)}
+.faq__a>div{overflow:hidden}
+.faq__q[aria-expanded="true"]+.faq__a{grid-template-rows:1fr}
+.faq__a p{padding:0 4px 22px 34px;font-size:15px;line-height:1.75;color:#4a5168}
+
+/* ---------- Contact ---------- */
+.contact{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:clamp(24px,4vw,60px);align-items:start}
+.contact__intro h2{margin-bottom:14px}
+.channels{display:grid;gap:8px;margin:clamp(22px,2.6vw,30px) 0 0}
+.channel{
+  display:flex;align-items:center;gap:14px;
+  padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  transition:transform .2s var(--ease),border-color .2s var(--ease),box-shadow .2s var(--ease);
+}
+.channel:hover{transform:translateX(3px);border-color:var(--navy);box-shadow:var(--shadow-sm)}
+.channel__icon{
+  display:flex;align-items:center;justify-content:center;
+  width:38px;height:38px;flex:0 0 auto;border-radius:50%;
+  background:var(--soft);color:var(--navy);
+}
+.channel--kakao .channel__icon{background:var(--kakao);color:#3a1d1d}
+.channel--sms .channel__icon{background:rgba(255,38,132,.1);color:var(--pink)}
+.channel--email .channel__icon{background:rgba(0,11,48,.06);color:var(--navy)}
+.channel__icon svg{width:18px;height:18px}
+.channel__body{min-width:0}
+.channel__body strong{display:block;font-size:15px;font-weight:800;letter-spacing:-.02em}
+.channel__body small{display:block;font-size:12.5px;color:var(--gray);line-height:1.5}
+.channel__arrow{margin-left:auto;color:#c3c6d2;flex:0 0 auto}
+.channel__arrow svg{width:16px;height:16px}
+.contact__note{margin-top:16px;font-size:12.5px;line-height:1.7;color:var(--gray)}
+
+.form{
+  padding:clamp(22px,2.8vw,38px);
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);
+}
+.form__head{margin-bottom:20px}
+.form__head h3{font-size:clamp(19px,1.7vw,24px)}
+.form__head p{margin-top:6px;font-size:13.5px;color:var(--gray)}
+.form__row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:block;margin-bottom:14px}
+.field>span{display:block;margin-bottom:7px;font-size:13.5px;font-weight:700;letter-spacing:-.01em}
+.field>span i{font-style:normal;color:var(--pink);margin-left:2px}
+.field>span em{font-style:normal;font-weight:500;color:#9aa0b0;margin-left:4px;font-size:12px}
+.field input,.field textarea{
+  width:100%;min-height:48px;padding:12px 14px;
+  border:1px solid #dcdfe6;border-radius:var(--radius);background:#fff;
+  font-size:15px;font-family:inherit;color:var(--navy);
+  transition:border-color .2s var(--ease),box-shadow .2s var(--ease);
+}
+.field textarea{min-height:110px;resize:vertical;line-height:1.6}
+.field input::placeholder,.field textarea::placeholder{color:#b3b8c6}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 3px rgba(255,38,132,.13)}
+.field input:user-invalid,.field textarea:user-invalid{border-color:#e0393e}
+.chips{margin:0 0 16px;padding:0;border:0}
+.chips legend{margin-bottom:9px;padding:0;font-size:13.5px;font-weight:700}
+.chips__list{display:flex;flex-wrap:wrap;gap:7px}
+.chips label{
+  position:relative;
+  display:inline-flex;align-items:center;gap:6px;
+  min-height:38px;padding:0 12px;
+  border:1px solid #dcdfe6;border-radius:999px;background:#fff;
+  font-size:13.5px;font-weight:600;color:#4a5168;cursor:pointer;
+  transition:all .18s var(--ease);
+}
+.chips label:hover{border-color:var(--pink);color:var(--pink)}
+.chips input{position:absolute;opacity:0;width:0;height:0}
+.chips label:has(input:checked),.chips label.is-on{background:var(--pink);border-color:var(--pink);color:#fff}
+.chips label:has(input:focus-visible),.chips label.is-focus{outline:3px solid rgba(255,38,132,.45);outline-offset:2px}
+.consent{
+  margin:0 0 16px;padding:14px 16px;
+  background:var(--soft);border-radius:var(--radius);
+}
+.consent__check{display:flex;align-items:flex-start;gap:9px;cursor:pointer}
+.consent__check input{
+  width:20px;height:20px;margin:1px 0 0;flex:0 0 auto;accent-color:var(--pink);cursor:pointer;
+}
+.consent__check span{font-size:13.5px;font-weight:700;line-height:1.5}
+.consent__check b{color:var(--pink)}
+.consent details{margin-top:8px;font-size:12.5px;color:#5a6178}
+.consent summary{cursor:pointer;font-weight:700;color:#4a5168;list-style:none;display:inline-flex;align-items:center;gap:5px}
+.consent summary::-webkit-details-marker{display:none}
+.consent summary::after{content:"▾";font-size:10px;transition:transform .2s}
+.consent details[open] summary::after{transform:rotate(180deg)}
+.consent dl{display:grid;gap:6px;margin:10px 0 0}
+.consent dl div{display:grid;grid-template-columns:74px minmax(0,1fr);gap:8px}
+.consent dt{font-weight:700;color:#4a5168}
+.consent dd{margin:0}
+.form__submit{margin-top:4px}
+.form__status{min-height:22px;margin-top:10px;font-size:13.5px;font-weight:700;color:var(--pink)}
+.form__status.is-error{color:#e0393e}
+.form__fine{margin-top:8px;font-size:12px;color:#9aa0b0;text-align:center}
+
+/* ---------- Success ---------- */
+.success{
+  display:none;
+  padding:clamp(28px,4vw,52px);
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);
+  text-align:center;
+}
+.success.is-on{display:block;animation:fadeUp .5s var(--ease) both}
+.success__icon{
+  display:flex;align-items:center;justify-content:center;margin:0 auto 18px;
+  width:56px;height:56px;border-radius:50%;background:rgba(255,38,132,.1);color:var(--pink);
+}
+.success__icon svg{width:26px;height:26px}
+.success h3{font-size:clamp(20px,2vw,26px);margin-bottom:10px}
+.success p{font-size:15px;line-height:1.7;color:#4a5168;max-width:34ch;margin:0 auto 22px}
+.success .btn{margin:0 4px}
+
+/* ---------- Final CTA ---------- */
+.final{
+  position:relative;overflow:hidden;
+  background:var(--navy);color:#fff;
+  padding:clamp(48px,6vw,86px) 0;
+}
+.final::after{
+  content:"";position:absolute;right:-10%;top:-40%;width:min(560px,70vw);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 40% 40%,rgba(255,38,132,.55),rgba(255,38,132,0) 70%);
+  pointer-events:none;
+}
+.final__inner{position:relative;z-index:1;max-width:820px}
+.final h2{margin-bottom:12px}
+.final h2 mark{background:none;color:var(--pink)}
+.final p{color:rgba(255,255,255,.7);font-size:clamp(14px,1.1vw,17px);margin-bottom:24px}
+.final__cta{display:flex;flex-wrap:wrap;gap:10px}
+
+/* ---------- Footer ---------- */
+.footer{background:#fff;border-top:1px solid var(--line);padding:clamp(36px,4.4vw,56px) 0}
+.footer__inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px}
+.footer__brand{display:flex;flex-direction:column;gap:14px}
+.footer__brand p{font-size:13px;line-height:1.7;color:var(--gray);max-width:34ch}
+.footer__links{display:flex;flex-wrap:wrap;gap:8px 18px}
+.footer__links a{font-size:13px;font-weight:700;color:#4a5168;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.footer__links a:hover{color:var(--pink);border-color:var(--pink)}
+.footer__biz{font-size:12px;line-height:1.9;color:#7c8298;font-style:normal;display:grid;gap:0}
+.footer__biz b{font-weight:700;color:#5a6178;margin-right:6px}
+.footer__copy{margin-top:26px;font-size:12px;color:#9aa0b0}
+
+/* ---------- Floating mobile CTA ---------- */
+.mobile-cta{
+  position:fixed;left:0;right:0;bottom:0;z-index:900;
+  display:none;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(255,255,255,.94);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-top:1px solid var(--line);
+  transform:translateY(0);transition:transform .3s var(--ease);
+}
+.mobile-cta .btn{flex:1;min-height:50px;font-size:15px;padding:0 12px}
+.mobile-cta.is-hidden{transform:translateY(110%)}
+
+/* ---------- Lightbox ---------- */
+.lightbox{
+  position:fixed;inset:0;z-index:1200;
+  display:none;align-items:center;justify-content:center;
+  padding:clamp(12px,3vw,40px);
+  background:rgba(3,7,22,.92);
+}
+.lightbox.is-on{display:flex}
+.lightbox__inner{position:relative;max-width:1100px;width:100%;max-height:100%;display:flex;flex-direction:column;gap:12px}
+.lightbox__scroll{overflow:auto;max-height:calc(100vh - 120px);border-radius:6px;background:#fff;overscroll-behavior:contain}
+.lightbox__scroll img{width:100%;height:auto}
+.lightbox__bar{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#fff}
+.lightbox__bar strong{font-size:15px;letter-spacing:-.02em}
+.lightbox__bar span{font-size:12px;color:rgba(255,255,255,.6)}
+.lightbox__nav{display:flex;gap:6px}
+.lightbox__btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:44px;height:44px;border-radius:50%;
+  background:rgba(255,255,255,.12);color:#fff;border:0;cursor:pointer;
+  transition:background .2s var(--ease);
+}
+.lightbox__btn:hover{background:rgba(255,255,255,.25)}
+.lightbox__btn svg{width:18px;height:18px}
+
+/* ---------- Toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:96px;z-index:1300;
+  padding:12px 20px;border-radius:999px;
+  background:var(--navy);color:#fff;font-size:14px;font-weight:700;
+  box-shadow:var(--shadow-md);
+  opacity:0;transform:translate(-50%,14px);pointer-events:none;
+  transition:opacity .28s var(--ease),transform .28s var(--ease);
+}
+.toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- Review mode (검토용, 배포 시 제거 가능) ---------- */
+.review-toggle{
+  position:fixed;left:12px;bottom:96px;z-index:1100;
+  display:inline-flex;align-items:center;gap:6px;
+  min-height:36px;padding:0 12px;border-radius:999px;
+  background:#fff;border:1px dashed #b3b8c6;color:#7c8298;
+  font-size:11.5px;font-weight:800;letter-spacing:.02em;cursor:pointer;
+  box-shadow:var(--shadow-sm);opacity:.75;
+}
+.review-toggle:hover{opacity:1}
+.review-toggle.is-on{background:var(--pink);border-color:var(--pink);color:#fff;opacity:1}
+body.review-mode [data-tbd]{position:relative;outline:1.5px dashed var(--pink);outline-offset:3px}
+body.review-mode [data-tbd]::after{
+  content:"확인 필요 · " attr(data-tbd);
+  display:inline-block;margin-left:8px;padding:2px 7px;border-radius:3px;
+  background:var(--pink);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:0;vertical-align:middle;
+}
+.review-note{display:none}
+body.review-mode .review-note{
+  display:block;margin-top:14px;padding:12px 14px;border-radius:var(--radius);
+  background:rgba(255,38,132,.07);border:1px dashed rgba(255,38,132,.45);
+  font-size:12.5px;line-height:1.65;color:#8a1150;font-weight:600;
+}
+
+/* ---------- Reveal animation ---------- */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.is-in{opacity:1;transform:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1024px){
+  .hero__inner{grid-template-columns:1fr;gap:34px}
+  .hero__visual{order:-1;max-width:560px}
+  .hero__shot{aspect-ratio:16/10}
+  .hero__orb{width:220px;top:-12%;right:-4%}
+  .hero__chip{left:auto;right:10px;bottom:-14px}
+  .problem__grid{grid-template-columns:1fr}
+  .services{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .why{grid-template-columns:1fr}
+  .why__sticky{position:static}
+  .steps{grid-template-columns:1fr;gap:22px}
+  .step{padding:0 0 0 34px}
+  .step::before{left:9px;top:14px;right:auto;bottom:-22px;width:1px;height:auto}
+  .trust{grid-template-columns:1fr}
+  .contact{grid-template-columns:1fr}
+  .footer__inner{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  :root{--header-h:58px}
+  .brand__name{display:none}
+  .header .btn{padding:0 14px;font-size:14px;min-height:40px}
+  .header__kakao{width:40px;height:40px}
+  .hero{padding-top:calc(var(--header-h) + 26px)}
+  .hero__cta .btn{flex:1;min-width:0}
+  .hero__meta{gap:6px 14px}
+  .hero__meta li{font-size:12.5px}
+  .marquee{padding:9px 0}
+  .services{grid-template-columns:1fr;gap:9px}
+  .service{padding:18px 18px}
+  .service__desc{font-size:13px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .work__meta{padding:9px 10px;gap:6px}
+  .work__meta strong{font-size:12px}
+  .work__meta span{font-size:10px}
+  .work__zoom{width:26px;height:26px;right:7px;top:7px}
+  .portfolio__foot{flex-direction:column;align-items:stretch}
+  .portfolio__foot .btn{width:100%}
+  .faq__q{min-height:58px;padding:15px 2px}
+  .faq__a p{padding:0 2px 18px 26px}
+  .form__row{grid-template-columns:1fr}
+  .form{padding:20px 16px}
+  .mobile-cta{display:flex}
+  .review-toggle{bottom:88px;left:8px}
+  .toast{bottom:90px;font-size:13px;padding:11px 16px}
+  .footer{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+  .lightbox__scroll{max-height:calc(100vh - 150px)}
+}
+@media (hover:none){
+  .work__zoom{opacity:1;transform:none}
+  .btn:hover{transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================== HEADER ============================== -->
+<header class="header">
+  <a class="brand" href="#top" aria-label="오버클로 스튜디오">
+    <img class="brand__mark" src="/renewal/re_img/로고모양@300x-8.png" alt="" />
+    <span class="brand__name">Overclo Studio</span>
+  </a>
+  <div class="header__actions">
+    <a class="header__kakao" href="https://open.kakao.com/o/sYtrPnxf" target="_blank" rel="noopener" data-track="Contact" data-channel="kakao" aria-label="카카오톡으로 상담하기">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.4 2 10.6c0 2.7 1.8 5.1 4.6 6.5-.2.7-.7 2.4-.8 2.8 0 .4.2.5.6.3.5-.2 2.6-1.7 3.4-2.2.7.1 1.4.2 2.2.2 5.5 0 10-3.4 10-7.6S17.5 3 12 3z"/></svg>
+    </a>
+    <a class="btn btn--pink" href="#contact" data-track="CTAClick" data-cta="header">무료 상담 신청</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============================== 1. HERO ============================== -->
+  <section class="hero">
+    <div class="wrap hero__inner">
+      <div class="hero__copy">
+        <p class="hero__badge"><i aria-hidden="true"></i> 무료 디자인 상담</p>
+        <h1>
+          <span class="line">안팔리는 디자인은</span>
+          <span class="line pink">만들지 않습니다.</span>
+        </h1>
+        <p class="hero__sub">
+          홈페이지 · 상세페이지 · 브랜딩 · 영상까지.<br />
+          <strong>기획부터 제작·관리까지</strong> 오버클로 스튜디오가 직접 합니다.
+        </p>
+        <div class="hero__cta">
+          <a class="btn btn--pink" href="#contact" data-track="CTAClick" data-cta="hero">무료 상담 신청</a>
+          <a class="btn btn--kakao" href="https://open.kakao.com/o/sYtrPnxf" target="_blank" rel="noopener" data-track="Contact" data-channel="kakao">카톡 상담</a>
+        </div>
+        <ul class="hero__meta">
+          <li>대전 유성 기반 · 대면 상담</li>
+          <li>기획·제작·관리 원스톱</li>
+          <li>진행 여부와 무관한 무료 상담</li>
+        </ul>
+      </div>
+
+      <div class="hero__visual">
+        <div class="hero__orb" aria-hidden="true"></div>
+        <div class="hero__shot">
+          <!-- 대표 작업물 1장: 디모스 홈페이지 -->
+          <img src="/image_overclo/portfolio/디모스.jpg" alt="디모스 홈페이지 — 오버클로 스튜디오 제작" width="1000" height="6737" loading="eager" fetchpriority="high" decoding="async" />
+        </div>
+        <div class="hero__chip">
+          <strong>홈페이지 · 상세페이지<span> · 패키지</span></strong>
+          <small>직접 제작한 작업물</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== marquee ============================== -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>Overclo Studio</span><span>Overclo Studio</span><span>Overclo Studio</span><span>Overclo Studio</span>
+      <span>Overclo Studio</span><span>Overclo Studio</span><span>Overclo Studio</span><span>Overclo Studio</span>
+    </div>
+    <div class="marquee__track">
+      <span>Overclo Studio</span><span>Overclo Studio</span><span>Overclo Studio</span><span>Overclo Studio</span>
+      <span>Overclo Studio</span><span>Overclo Studio</span><span>Overclo Studio</span><span>Overclo Studio</span>
+    </div>
+  </div>
+
+  <!-- ============================== 2. 문제 공감 ============================== -->
+  <section class="section" id="problem">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <p class="eyebrow">Problem</p>
+        <h2>혹시, 이런 상황이신가요?</h2>
+        <p class="lead">디자인이 예쁜 것만으로는 팔리지 않습니다. 무엇이 문제인지부터 정리해야 합니다.</p>
+      </div>
+
+      <div class="problem__grid">
+        <article class="problem__card reveal">
+          <span class="problem__num">01</span>
+          <p>매번 배너 바꾸고 리뉴얼할 때마다<br />새 디자이너 알아보고 계신가요?</p>
+        </article>
+        <article class="problem__card reveal">
+          <span class="problem__num">02</span>
+          <p>상세페이지는 있는데<br />잘 팔리지 않나요?</p>
+        </article>
+        <article class="problem__card reveal">
+          <span class="problem__num">03</span>
+          <p>브랜딩·홈페이지·영상 업체를<br />따로따로 찾고 계신가요?</p>
+        </article>
+      </div>
+
+      <div class="problem__answer reveal">
+        <strong>한 번의 상담으로, 한 팀에서 끝냅니다.</strong>
+        <span>기획 · 디자인 · 개발 · 영상 · 사후관리까지 오버클로 스튜디오가 직접 진행합니다.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== 3. 서비스 선택 ============================== -->
+  <section class="section section--soft" id="service">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <p class="eyebrow">Service</p>
+        <h2>필요한 것만, 한 팀에서.</h2>
+        <p class="lead">원하는 서비스를 누르면 아래 상담 신청서에 그대로 담깁니다.</p>
+      </div>
+
+      <!-- 서비스명 = 문의폼 체크박스 value와 글자 단위로 동일 (집계 정확도) -->
+      <div class="services" id="serviceGrid">
+        <button class="service reveal" type="button" data-service="홈페이지 제작">
+          <span class="service__name">홈페이지 제작
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </span>
+          <span class="service__desc">브랜드와 서비스가 한눈에 보이는 반응형 홈페이지</span>
+        </button>
+        <button class="service reveal" type="button" data-service="제품 브랜딩">
+          <span class="service__name">제품 브랜딩
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </span>
+          <span class="service__desc">로고·컬러·톤을 정리해 하나의 브랜드로 묶습니다</span>
+        </button>
+        <button class="service reveal" type="button" data-service="상세페이지 제작">
+          <span class="service__name">상세페이지 제작
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </span>
+          <span class="service__desc">구매까지 이어지는 흐름으로 설계한 상세페이지</span>
+        </button>
+        <button class="service reveal" type="button" data-service="블로그 디자인">
+          <span class="service__name">블로그 디자인
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </span>
+          <span class="service__desc">소개와 상담 문의로 이어지는 홈페이지형 블로그</span>
+        </button>
+        <button class="service reveal" type="button" data-service="패키지 디자인">
+          <span class="service__name">패키지 디자인
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </span>
+          <span class="service__desc">손에 쥐는 순간까지 브랜드로 보이는 포장·용기</span>
+        </button>
+        <button class="service reveal" type="button" data-service="광고영상/AI영상">
+          <span class="service__name">광고영상 / AI영상
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </span>
+          <span class="service__desc">짧고 확실하게 보여주는 영상 콘텐츠</span>
+        </button>
+        <button class="service reveal" type="button" data-service="블로그 체험단·SNS 바이럴 광고">
+          <span class="service__name">블로그 체험단 · SNS 바이럴
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </span>
+          <span class="service__desc">실제 후기와 노출을 함께 가져가는 콘텐츠 광고</span>
+        </button>
+        <button class="service reveal" type="button" data-service="웹앱/모바일 앱 제작">
+          <span class="service__name">웹앱 / 모바일 앱
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </span>
+          <span class="service__desc">필요한 기능만 담백하게 담은 서비스 앱</span>
+        </button>
+        <button class="service reveal" type="button" data-service="기타">
+          <span class="service__name">기타
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </span>
+          <span class="service__desc">아직 정해지지 않았어도 괜찮습니다. 상담으로 정리합니다</span>
+        </button>
+      </div>
+      <p class="services__hint">여러 개를 골라도 됩니다. <b>하나만 골라도 상담은 무료입니다.</b></p>
+    </div>
+  </section>
+
+  <!-- ============================== 4. 차별점 ============================== -->
+  <section class="section section--navy" id="why">
+    <div class="wrap why">
+      <div class="why__sticky reveal">
+        <p class="eyebrow">Why Overclo</p>
+        <h2>왜 오버클로<br />스튜디오일까?</h2>
+        <p class="lead" style="margin-top:14px">오버클로 스튜디오는 <strong style="color:#fff">홈페이지 제작부터 관리까지</strong> 책임집니다.</p>
+        <div style="margin-top:24px">
+          <a class="btn btn--pink" href="#contact" data-track="CTAClick" data-cta="why">무료 상담 신청</a>
+        </div>
+      </div>
+
+      <ul class="why__list">
+        <li class="why__item reveal">
+          <b>01</b>
+          <div>
+            <h3>원스톱 — 한 팀이 처음부터 끝까지</h3>
+            <p>브랜딩 · 홈페이지 · 상세페이지 · 패키지 · 영상까지. 업체를 여러 곳 알아볼 필요 없이 한 팀이 만들어 톤이 어긋나지 않습니다.</p>
+          </div>
+        </li>
+        <li class="why__item reveal">
+          <b>02</b>
+          <div>
+            <h3>대면 상담 — 대전 유성에서 직접</h3>
+            <p>얼굴 보고 이야기하고 결정합니다. 서면으로 다 담기지 않는 요구사항을 상담 자리에서 먼저 정리합니다.</p>
+          </div>
+        </li>
+        <li class="why__item reveal">
+          <b>03</b>
+          <div>
+            <h3>제작 후 관리 — 배포로 끝이 아닙니다</h3>
+            <p>홈페이지를 열어주고 끝나는 곳이 아닙니다. 운영 중 수정과 관리까지 이어서 진행합니다.</p>
+          </div>
+        </li>
+        <li class="why__item reveal">
+          <b>04</b>
+          <div>
+            <h3>팔리는 목표 — 예쁜 것보다 남는 것</h3>
+            <p>보기 좋은 디자인에서 멈추지 않고, 고객이 이해하고 신뢰하고 구매하는 구조로 설계합니다.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================== 5. 포트폴리오 ============================== -->
+  <section class="section" id="portfolio">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <p class="eyebrow">Work</p>
+        <h2>직접 만든 것들입니다.</h2>
+        <p class="lead">실제로 제작한 홈페이지 · 상세페이지 · 패키지입니다. 이미지를 누르면 크게 볼 수 있습니다.</p>
+      </div>
+
+      <div class="tabs reveal" role="tablist" aria-label="포트폴리오 구분">
+        <button class="tab" role="tab" id="tab-web" aria-controls="panel-web" aria-selected="true" data-tab="web">홈페이지</button>
+        <button class="tab" role="tab" id="tab-detail" aria-controls="panel-detail" aria-selected="false" data-tab="detail">상세페이지</button>
+        <button class="tab" role="tab" id="tab-packaging" aria-controls="panel-packaging" aria-selected="false" data-tab="packaging">패키지</button>
+      </div>
+
+      <!-- 탭 1: 홈페이지 -->
+      <div class="grid" id="panel-web" role="tabpanel" aria-labelledby="tab-web">
+        <button class="work" type="button" data-lightbox data-title="루멘창호" data-tag="홈페이지">
+          <span class="work__media"><img src="/image_overclo/portfolio/루멘창호.jpg" alt="루멘창호 홈페이지" loading="lazy" /></span>
+          <span class="work__meta"><strong>루멘창호</strong><span>홈페이지</span></span>
+          <span class="work__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span>
+        </button>
+        <button class="work" type="button" data-lightbox data-title="개운한 하루" data-tag="홈페이지">
+          <span class="work__media"><img src="/image_overclo/portfolio/개운한하루.jpg" alt="개운한 하루 홈페이지" loading="lazy" /></span>
+          <span class="work__meta"><strong>개운한 하루</strong><span>홈페이지</span></span>
+          <span class="work__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span>
+        </button>
+        <button class="work" type="button" data-lightbox data-title="지구상회" data-tag="홈페이지">
+          <span class="work__media"><img src="/image_overclo/portfolio/지구상회.jpg" alt="지구상회 홈페이지" loading="lazy" /></span>
+          <span class="work__meta"><strong>지구상회</strong><span>홈페이지</span></span>
+          <span class="work__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span>
+        </button>
+        <button class="work" type="button" data-lightbox data-title="디모스" data-tag="홈페이지">
+          <span class="work__media"><img src="/image_overclo/portfolio/디모스.jpg" alt="디모스 홈페이지" loading="lazy" /></span>
+          <span class="work__meta"><strong>디모스</strong><span>홈페이지</span></span>
+          <span class="work__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span>
+        </button>
+        <button class="work" type="button" data-lightbox data-title="산물" data-tag="홈페이지">
+          <span class="work__media"><img src="/image_overclo/portfolio/산물.png" alt="산물 홈페이지" loading="lazy" /></span>
+          <span class="work__meta"><strong>산물</strong><span>홈페이지</span></span>
+          <span class="work__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span>
+        </button>
+        <button class="work" type="button" data-lightbox data-title="쿠키제과" data-tag="홈페이지">
+          <span class="work__media"><img src="/image_overclo/portfolio/쿠키제과.jpg" alt="쿠키제과 홈페이지" loading="lazy" /></span>
+          <span class="work__meta"><strong>쿠키제과</strong><span>홈페이지</span></span>
+          <span class="work__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span>
+        </button>
+      </div>
+
+      <!-- 탭 2: 상세페이지 -->
+      <div class="grid" id="panel-detail" role="tabpanel" aria-labelledby="tab-detail" hidden>
+        <button class="work" type="button" data-lightbox data-title="레드비트" data-tag="상세페이지">
+          <span class="work__media"><img src="/image_overclo/portfolio/detail_page/레드비트.jpg" alt="레드비트 상세페이지" loading="lazy" /></span>
+          <span class="work__meta"><strong>레드비트</strong><span>상세페이지</span></span>
+          <span class="work__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span>
+        </button>
+        <button class="work" type="button" data-lightbox data-title="석류즙" data-tag="상세페이지">
+          <span class="work__media"><img src="/image_overclo/portfolio/detail_page/석류즙.jpg" alt="석류즙 상세페이지" loading="lazy" /></span>
+          <span class="work__meta"><strong>석류즙</strong><span>상세페이지</span></span>
+          <span class="work__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span>
+        </button>
+        <button class="work" type="button" data-lightbox data-title="양배추즙" data-tag="상세페이지">
+          <span class="work__media"><img src="/image_overclo/portfolio/detail_page/양배추즙.jpg" alt="양배추즙 상세페이지" loading="lazy" /></span>
+          <span class="work__meta"><strong>양배추즙</strong><span>상세페이지</span></span>
+          <span class="work__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span>
+        </button>
+        <button class="work" type="button" data-lightbox data-title="헤어제네시스" data-tag="상세페이지">
+          <span class="work__media"><img src="/image_overclo/portfolio/detail_page/헤어제네시스.jpg" alt="헤어제네시스 상세페이지" loading="lazy" /></span>
+          <span class="work__meta"><strong>헤어제네시스</strong><span>상세페이지</span></span>
+          <span class="work__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span>
+        </button>
+        <button class="work" type="button" data-lightbox data-title="휴토피아 케겔운동기" data-tag="상세페이지">
+          <span class="work__media"><img src="/image_overclo/portfolio/detail_page/썸네일_케겔운동기.jpg" alt="휴토피아 케겔운동기 상세페이지" loading="lazy" /></span>
+          <span class="work__meta"><strong>휴토피아 케겔운동기</strong><span>상세페이지</span></span>
+          <span class="work__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span>
+        </button>
+        <button class="work" type="button" data-lightbox data-title="유막 제거제" data-tag="상세페이지">
+          <span class="work__media"><img src="/image_overclo/portfolio/detail_page/썸네일_유막제거.jpg" alt="유막 제거제 상세페이지" loading="lazy" /></span>
+          <span class="work__meta"><strong>유막 제거제</strong><span>상세페이지</span></span>
+          <span class="work__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span>
+        </button>
+      </div>
+
+      <!-- 탭 3: 패키지 -->
+      <div class="grid" id="panel-packaging" role="tabpanel" aria-labelledby="tab-packaging" hidden>
+        <button class="work" type="button" data-lightbox data-title="화장품 용기 디자인" data-tag="패키지">
+          <span class="work__media"><img src="/image_overclo/portfolio/packaging/화장품용기디자인2.jpg" alt="화장품 용기 디자인" loading="lazy" /></span>
+          <span class="work__meta"><strong>화장품 용기 디자인</strong><span>패키지</span></span>
+          <span class="work__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span>
+        </button>
+        <button class="work" type="button" data-lightbox data-title="화장품 용기 디자인" data-tag="패키지">
+          <span class="work__media"><img src="/image_overclo/portfolio/packaging/화장품용기디자인3.jpg" alt="화장품 용기 디자인" loading="lazy" /></span>
+          <span class="work__meta"><strong>화장품 용기 디자인</strong><span>패키지</span></span>
+          <span class="work__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span>
+        </button>
+        <button class="work" type="button" data-lightbox data-title="기능성 화장품 브랜드" data-tag="패키지">
+          <span class="work__media"><img src="/image_overclo/portfolio/packaging/기능성화장품브랜드1.jpg" alt="기능성 화장품 브랜드 패키지" loading="lazy" /></span>
+          <span class="work__meta"><strong>기능성 화장품 브랜드</strong><span>패키지</span></span>
+          <span class="work__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span>
+        </button>
+        <button class="work" type="button" data-lightbox data-title="티 패키지" data-tag="패키지">
+          <span class="work__media"><img src="/image_overclo/portfolio/packaging/티.jpg" alt="티 패키지 디자인" loading="lazy" /></span>
+          <span class="work__meta"><strong>티 패키지</strong><span>패키지</span></span>
+          <span class="work__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span>
+        </button>
+        <button class="work" type="button" data-lightbox data-title="홍삼 패키지" data-tag="패키지">
+          <span class="work__media"><img src="/image_overclo/portfolio/packaging/홍삼.jpg" alt="홍삼 패키지 디자인" loading="lazy" /></span>
+          <span class="work__meta"><strong>홍삼 패키지</strong><span>패키지</span></span>
+          <span class="work__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span>
+        </button>
+        <button class="work" type="button" data-lightbox data-title="치즈 투 폼 클렌저" data-tag="패키지">
+          <span class="work__media"><img src="/image_overclo/portfolio/packaging/치즈투폼클렌징.jpg" alt="치즈 투 폼 클렌저 패키지" loading="lazy" /></span>
+          <span class="work__meta"><strong>치즈 투 폼 클렌저</strong><span>패키지</span></span>
+          <span class="work__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span>
+        </button>
+      </div>
+
+      <div class="portfolio__foot reveal">
+        <p class="lead">더 많은 작업물은 포트폴리오에서 확인하실 수 있습니다.</p>
+        <a class="btn btn--ghost" href="/portfolio" target="_blank" rel="noopener" data-track="ViewPortfolio" data-tab="all">전체 포트폴리오 보기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== 6. 진행 프로세스 ============================== -->
+  <section class="section section--soft" id="process">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <p class="eyebrow">Process</p>
+        <h2>이렇게 진행합니다.</h2>
+        <p class="lead">상담부터 배포·사후관리까지 5단계. 어디까지 왔는지 늘 공유합니다.</p>
+      </div>
+
+      <ol class="steps" style="list-style:none;padding:0">
+        <li class="step reveal"><span class="step__dot" aria-hidden="true"></span><h3>무료 상담 · 견적</h3><p>목표와 범위를 확인하고 견적을 드립니다.</p></li>
+        <li class="step reveal"><span class="step__dot" aria-hidden="true"></span><h3>계약 · 일정 확정</h3><p>범위·일정·수정 기준을 문서로 확정합니다.</p></li>
+        <li class="step reveal"><span class="step__dot" aria-hidden="true"></span><h3>디자인 · 제작</h3><p>기획과 시안을 거쳐 실제로 제작합니다.</p></li>
+        <li class="step reveal"><span class="step__dot" aria-hidden="true"></span><h3>검수 · 수정</h3><p>보시고 고칠 부분을 함께 정리합니다.</p></li>
+        <li class="step reveal"><span class="step__dot" aria-hidden="true"></span><h3>배포 · 사후관리</h3><p>오픈 후 운영과 수정까지 이어서 관리합니다.</p></li>
+      </ol>
+      <p class="review-note">단계별 소요 기간은 서비스별로 확정된 뒤 표기합니다(현재 미표기 · 기획안 원칙: 추정 표기 금지).</p>
+    </div>
+  </section>
+
+  <!-- ============================== 7. 신뢰 요소 ============================== -->
+  <section class="section" id="trust">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <p class="eyebrow">Trust</p>
+        <h2>오버클로 스튜디오</h2>
+        <p class="lead">대전 유성에서 직접 만나 이야기하고, 만든 뒤에도 책임집니다.</p>
+      </div>
+
+      <div class="trust">
+        <div class="trust__card reveal">
+          <h3>사업자 정보</h3>
+          <dl class="trust__table">
+            <dt>상호</dt><dd>오버클로 스튜디오</dd>
+            <dt>대표</dt><dd>최수현</dd>
+            <dt>사업자등록번호</dt><dd>361-67-00626</dd>
+            <dt>주소</dt><dd>대전광역시 유성구 와룡로 136번길</dd>
+            <dt>문의</dt><dd>010-9845-5101 (문자전용) · Overclo51@gmail.com</dd>
+          </dl>
+        </div>
+        <div class="trust__card reveal">
+          <h3>상담 안내</h3>
+          <ul class="trust__promise">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>
+              <div>영업일 24시간 안에 회신<small>문의폼으로 남겨주시면 담당자가 직접 연락드립니다.</small></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>
+              <div>진행 여부와 관계없이 무료 상담<small>10만원 상당의 디자인 상담을 비용 없이 받아보세요.</small></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>
+              <div>대전 외 지역도 가능<small>대면 상담은 대전 유성에서, 그 외 지역은 온라인으로 진행합니다.</small></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 고객 후기·클라이언트 로고: 실제 동의 확보 후 추가 (미확정) -->
+      <div class="review-note" data-tbd="고객 후기 2~3개 / 클라이언트 로고: 실제 고객 동의 후 추가">
+        이 영역에는 실제 고객 후기 카드 2~3개 또는 클라이언트 로고 밴드가 들어갑니다. 동의받은 자료가 준비되면 이 자리에 추가하면 됩니다.
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== 8. FAQ ============================== -->
+  <section class="section section--soft" id="faq">
+    <div class="wrap" style="max-width:900px">
+      <div class="section__head section__head--center reveal" style="text-align:center">
+        <p class="eyebrow" style="justify-content:center">FAQ</p>
+        <h2>문의 전에 많이 묻는 것들</h2>
+      </div>
+
+      <div class="faq">
+        <div class="faq__item">
+          <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a1" data-faq="1">
+            <span><span class="q">Q.</span>제작 기간은 얼마나 걸리나요?</span>
+            <span class="faq__icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq__a" id="faq-a1"><div><p data-tbd="서비스별 표준 제작 기간 확정 필요">프로젝트 범위에 따라 달라집니다. 상담에서 필요한 범위를 먼저 정리하고, 그에 맞춘 일정표를 확정한 뒤 진행합니다. 일정은 계약 전에 문서로 안내드립니다.</p></div></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a2" data-faq="2">
+            <span><span class="q">Q.</span>수정은 몇 번까지 가능한가요?</span>
+            <span class="faq__icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq__a" id="faq-a2"><div><p data-tbd="수정 횟수·범위 기준 확정 필요">계약 시 수정 범위를 문서로 정하고 진행합니다. 검수 단계에서 고칠 부분을 한 번에 정리해 반영하는 방식이라, 횟수보다 '무엇을 어디까지'가 명확합니다.</p></div></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a3" data-faq="3">
+            <span><span class="q">Q.</span>결제는 어떻게 진행되나요?</span>
+            <span class="faq__icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq__a" id="faq-a3"><div><p data-tbd="결제 비율·시점 확정 필요">계약금과 잔금으로 나누어 진행합니다. 정확한 비율과 시점은 프로젝트 범위가 확정된 뒤 견적서에 함께 안내드립니다.</p></div></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a4" data-faq="4">
+            <span><span class="q">Q.</span>제작 후 유지·관리도 해주나요?</span>
+            <span class="faq__icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq__a" id="faq-a4"><div><p>네. 오버클로 스튜디오는 홈페이지 제작부터 관리까지 책임집니다. 배포 이후의 운영 수정과 관리도 함께 진행합니다.</p></div></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a5" data-faq="5">
+            <span><span class="q">Q.</span>대전 외 지역도 가능한가요?</span>
+            <span class="faq__icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq__a" id="faq-a5"><div><p>가능합니다. 대면 상담은 대전 유성에서 진행하고, 그 외 지역은 전화·카톡·화상으로 진행합니다. 상담부터 진행까지 온라인으로도 충분히 가능합니다.</p></div></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a6" data-faq="6">
+            <span><span class="q">Q.</span>상담 비용이 있나요?</span>
+            <span class="faq__icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq__a" id="faq-a6"><div><p>없습니다. 진행 여부와 관계없이 10만원 상당의 디자인 상담을 무료로 받아보실 수 있습니다.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== 9. 통합 문의 ============================== -->
+  <section class="section" id="contact">
+    <div class="wrap contact">
+      <div class="contact__intro">
+        <p class="eyebrow">Contact</p>
+        <h2>지금 상담 신청하세요.</h2>
+        <p class="lead">브랜딩부터 홈페이지, 홍보영상까지<br />오버클로 스튜디오가 직접 만들어 드립니다.</p>
+
+        <div class="channels">
+          <a class="channel channel--kakao" href="https://open.kakao.com/o/sYtrPnxf" target="_blank" rel="noopener" data-track="Contact" data-channel="kakao">
+            <span class="channel__icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.4 2 10.6c0 2.7 1.8 5.1 4.6 6.5-.2.7-.7 2.4-.8 2.8 0 .4.2.5.6.3.5-.2 2.6-1.7 3.4-2.2.7.1 1.4.2 2.2.2 5.5 0 10-3.4 10-7.6S17.5 3 12 3z"/></svg></span>
+            <span class="channel__body"><strong>카카오톡 오픈채팅</strong><small>가장 빠른 상담 · 영업일 2시간 이내</small></span>
+            <span class="channel__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+          </a>
+          <a class="channel channel--sms" href="sms:01098455101?&amp;body=%5B%EC%98%A4%EB%B2%84%ED%81%B4%EB%A1%9C%5D%20%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80%20%EB%AC%B8%EC%9D%98%20%2F%20%EC%9B%90%ED%95%98%EC%8B%9C%EB%8A%94%20%EC%84%9C%EB%B9%84%EC%8A%A4%3A%20" data-track="Contact" data-channel="sms">
+            <span class="channel__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.5 9.5 0 0 1-2.9-.4L4 21l1.5-4.3A8.3 8.3 0 0 1 3 11.5 8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5Z"/></svg></span>
+            <span class="channel__body"><strong>문자 010-9845-5101</strong><small>문자전용 번호 · 남겨주시면 당일 회신</small></span>
+            <span class="channel__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+          </a>
+          <a class="channel channel--email" href="mailto:Overclo51@gmail.com?subject=%5B%EC%98%A4%EB%B2%84%ED%81%B4%EB%A1%9C%5D%20%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80%20%EB%AC%B8%EC%9D%98" data-track="Contact" data-channel="email">
+            <span class="channel__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+            <span class="channel__body"><strong>이메일 Overclo51@gmail.com</strong><small>자료·견적 요청에 적합 · 영업일 24시간 이내</small></span>
+            <span class="channel__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+          </a>
+        </div>
+
+        <p class="contact__note">
+          문자·이메일 앱이 열리지 않으면 위 번호나 주소를 복사해 주세요.<br />
+          상담은 진행 여부와 관계없이 무료이며, 남겨주신 내용은 상담 목적으로만 사용합니다.
+        </p>
+      </div>
+
+      <!-- 문의폼: 제출 시 Google Form(formResponse)으로 전송 → 기존 '오버클로 홈페이지 문의(응답)' 시트에 쌓임 -->
+      <form class="form" id="leadForm" novalidate>
+        <div class="form__head">
+          <h3>무료 상담 신청</h3>
+          <p>필수 항목만 채우면 됩니다. 영업일 24시간 안에 연락드립니다.</p>
+        </div>
+
+        <div class="form__row">
+          <label class="field">
+            <span>회사명(브랜드명)<i>*</i></span>
+            <input type="text" name="brand" autocomplete="organization" placeholder="예) 포네" required />
+          </label>
+          <label class="field">
+            <span>담당자명<em>선택</em></span>
+            <input type="text" name="name" autocomplete="name" placeholder="예) 홍길동" />
+          </label>
+        </div>
+
+        <div class="form__row">
+          <label class="field">
+            <span>연락처<i>*</i></span>
+            <input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000" required />
+          </label>
+          <label class="field">
+            <span>이메일<em>선택</em></span>
+            <input type="email" name="email" autocomplete="email" placeholder="name@company.com" />
+          </label>
+        </div>
+
+        <fieldset class="chips" id="formServices">
+          <legend>원하시는 프로젝트 <i style="font-style:normal;color:var(--pink)">*</i></legend>
+          <div class="chips__list">
+
+          <label><input type="checkbox" name="project" value="홈페이지 제작" />홈페이지 제작</label>
+          <label><input type="checkbox" name="project" value="제품 브랜딩" />제품 브랜딩</label>
+          <label><input type="checkbox" name="project" value="상세페이지 제작" />상세페이지 제작</label>
+          <label><input type="checkbox" name="project" value="블로그 디자인" />블로그 디자인</label>
+          <label><input type="checkbox" name="project" value="패키지 디자인" />패키지 디자인</label>
+          <label><input type="checkbox" name="project" value="광고영상/AI영상" />광고영상/AI영상</label>
+          <label><input type="checkbox" name="project" value="블로그 체험단·SNS 바이럴 광고" />블로그 체험단·SNS 바이럴</label>
+          <label><input type="checkbox" name="project" value="웹앱/모바일 앱 제작" />웹앱/모바일 앱</label>
+          <label><input type="checkbox" name="project" value="기타" />기타</label>
+                  </div>
+        </fieldset>
+
+        <label class="field">
+          <span>문의 내용<i>*</i></span>
+          <textarea name="message" placeholder="지금 상황과 원하시는 것을 편하게 적어주세요.&#10;예) 홈페이지 리뉴얼을 생각 중인데, 상세페이지도 같이 손보고 싶습니다." required></textarea>
+        </label>
+
+        <label class="field">
+          <span>오버클로 스튜디오를 알게 된 경로<em>선택</em></span>
+          <input type="text" name="route" placeholder="예) 인스타그램 광고" />
+        </label>
+
+        <div class="consent">
+          <label class="consent__check">
+            <input type="checkbox" name="privacy_consent" value="동의" required />
+            <span>개인정보 수집·이용에 동의합니다. <b>(필수)</b></span>
+          </label>
+          <details>
+            <summary>수집 항목·목적·보유기간 보기</summary>
+            <dl>
+              <div><dt>수집 항목</dt><dd>회사명(브랜드명), 담당자명, 연락처, 이메일, 희망 서비스, 문의 내용, 유입 경로(선택), 캠페인 정보(UTM, 유입 페이지 및 버전)</dd></div>
+              <div><dt>이용 목적</dt><dd>프로젝트 상담과 견적 안내, 문의 유입 경로 분석</dd></div>
+              <div><dt>보유기간</dt><dd>접수일로부터 1년 (관계 법령에 따라 보존이 필요한 경우 해당 기간까지)</dd></div>
+              <div><dt>동의 거부</dt><dd>동의를 거부할 수 있습니다. 다만 동의하지 않으면 웹 문의폼으로 접수할 수 없습니다.</dd></div>
+            </dl>
+          </details>
+        </div>
+
+        <!-- hidden: UTM 자동 수집 (값이 없으면 direct) -->
+        <input type="hidden" name="utm_source" value="direct" />
+        <input type="hidden" name="utm_medium" value="direct" />
+        <input type="hidden" name="utm_campaign" value="direct" />
+        <input type="hidden" name="utm_content" value="direct" />
+        <input type="hidden" name="utm_term" value="direct" />
+        <input type="hidden" name="landing_version" value="v1" />
+        <input type="hidden" name="landing_url" value="/landing" />
+
+        <button class="btn btn--pink btn--block form__submit" type="submit">무료 상담 신청하기</button>
+        <p class="form__status" role="status" aria-live="polite"></p>
+        <p class="form__fine">제출 즉시 담당자가 확인합니다. 급하시면 카톡으로 문의해 주세요.</p>
+      </form>
+
+      <!-- 제출 완료 화면 -->
+      <div class="success" id="successPanel" role="status" aria-live="polite" tabindex="-1">
+        <div class="success__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>
+        </div>
+        <h3>접수되었습니다.</h3>
+        <p>영업일 24시간 안에 연락드립니다. 더 빠른 상담이 필요하시면 카카오톡으로 문의해 주세요.</p>
+        <a class="btn btn--kakao" href="https://open.kakao.com/o/sYtrPnxf" target="_blank" rel="noopener" data-track="Contact" data-channel="kakao">카톡으로 바로 상담</a>
+        <a class="btn btn--ghost" href="/" target="_blank" rel="noopener">오버클로 스튜디오 보기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== 10. 마무리 CTA ============================== -->
+  <section class="final" id="final">
+    <div class="wrap final__inner">
+      <h2>진행 여부와 관계없이<br /><mark>10만원 상당</mark>의 디자인 상담을 무료로 받아보세요.</h2>
+      <p>상담만 받고 끝내셔도 괜찮습니다. 지금 상황에서 무엇부터 손대야 하는지 정리해 드립니다.</p>
+      <div class="final__cta">
+        <a class="btn btn--pink" href="#contact" data-track="CTAClick" data-cta="final">무료 상담 신청</a>
+        <a class="btn btn--kakao" href="https://open.kakao.com/o/sYtrPnxf" target="_blank" rel="noopener" data-track="Contact" data-channel="kakao">카톡 상담</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============================== FOOTER ============================== -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <a class="brand" href="#top" aria-label="오버클로 스튜디오">
+          <img class="brand__mark" src="/renewal/re_img/로고모양@300x-8.png" alt="" />
+          <span class="brand__name">Overclo Studio</span>
+        </a>
+        <p>브랜딩부터 홈페이지, 상세페이지, 홍보영상까지. 오버클로 스튜디오가 직접 만들어 드립니다.</p>
+        <div class="footer__links">
+          <a href="https://www.instagram.com/overclo_design/" target="_blank" rel="noopener">인스타그램</a>
+          <a href="https://brunch.co.kr/@5c1e77d461614ab?tab=info" target="_blank" rel="noopener">브런치</a>
+          <a href="https://open.kakao.com/o/sYtrPnxf" target="_blank" rel="noopener">카카오채널</a>
+          <a href="https://www.youtube.com/@오밍밍AI" target="_blank" rel="noopener">유튜브</a>
+          <a href="/privacy" target="_blank" rel="noopener">개인정보처리방침</a>
+        </div>
+      </div>
+      <address class="footer__biz">
+        <span><b>상호</b>오버클로 스튜디오</span>
+        <span><b>대표</b>최수현</span>
+        <span><b>사업자등록번호</b>361-67-00626</span>
+        <span><b>주소</b>대전광역시 유성구 와룡로 136번길</span>
+        <span><b>문자</b><a href="sms:01098455101">010-9845-5101</a> (문자전용)</span>
+        <span><b>이메일</b><a href="mailto:Overclo51@gmail.com">Overclo51@gmail.com</a></span>
+      </address>
+    </div>
+    <p class="footer__copy">Copyright 2025. Overclo Studio Co. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- 모바일 하단 고정 CTA -->
+<div class="mobile-cta" id="mobileCta">
+  <a class="btn btn--pink" href="#contact" data-track="CTAClick" data-cta="mobile-bar">무료 상담 신청</a>
+  <a class="btn btn--kakao" href="https://open.kakao.com/o/sYtrPnxf" target="_blank" rel="noopener" data-track="Contact" data-channel="kakao" aria-label="카카오톡 상담" style="flex:0 0 58px">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.4 2 10.6c0 2.7 1.8 5.1 4.6 6.5-.2.7-.7 2.4-.8 2.8 0 .4.2.5.6.3.5-.2 2.6-1.7 3.4-2.2.7.1 1.4.2 2.2.2 5.5 0 10-3.4 10-7.6S17.5 3 12 3z"/></svg>
+  </a>
+</div>
+
+<!-- 라이트박스 -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="작업물 크게 보기">
+  <div class="lightbox__inner">
+    <div class="lightbox__bar">
+      <div><strong id="lbTitle">작업물</strong> <span id="lbTag"></span></div>
+      <div class="lightbox__nav">
+        <button class="lightbox__btn" type="button" id="lbPrev" aria-label="이전 작업물"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m14 6-6 6 6 6"/></svg></button>
+        <button class="lightbox__btn" type="button" id="lbNext" aria-label="다음 작업물"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m10 6 6 6-6 6"/></svg></button>
+        <button class="lightbox__btn" type="button" id="lbClose" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+    </div>
+    <div class="lightbox__scroll"><img id="lbImg" src="" alt="" /></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="review-toggle" id="reviewToggle" type="button" aria-pressed="false">검토 메모</button>
+
+<script>
+(function () {
+  "use strict";
+
+  /* =========================================================
+     설정
+     ========================================================= */
+  var FORM = {
+    // 기존 '오버클로 홈페이지 문의(응답)' Google Form (index.html과 동일)
+    action: "https://docs.google.com/forms/d/e/1FAIpQLScAx_S1mUqAah4lCHf_cWqYDaqWPwYMrz6y2z48mMWDA74tMg/formResponse",
+    entry: {
+      brand: "entry.1648909042",
+      name: "entry.1029724008",
+      phone: "entry.595797541",
+      email: "entry.1463977824",
+      project: "entry.1844343421",
+      message: "entry.911862151",
+      route: "entry.477834280",
+      utm_source: "entry.605794485",
+      utm_medium: "entry.1409320049",
+      utm_campaign: "entry.1335542580",
+      utm_content: "entry.422672465",
+      utm_term: "entry.1524869383",
+      landing_version: "entry.1553532969",
+      landing_url: "entry.1439388305",
+      privacy_consent: "entry.2136989800"
+    }
+  };
+
+  /* =========================================================
+     이벤트 (픽셀/GTM 연결 지점)
+     - fbq / gtag / dataLayer가 없으면 조용히 무시
+     ========================================================= */
+  var STANDARD_EVENTS = { ViewContent: 1, Contact: 1, Lead: 1, PageView: 1, ViewPortfolio: 0 };
+
+  function track(name, params) {
+    params = params || {};
+    try {
+      // Meta: 표준 이벤트는 track, 커스텀(ServiceSelect·FAQOpen·FormStart·CTAClick)은 trackCustom
+      if (typeof window.fbq === "function") {
+        if (STANDARD_EVENTS[name]) window.fbq("track", name, params);
+        else window.fbq("trackCustom", name, params);
+      }
+      if (typeof window.gtag === "function") window.gtag("event", name, params);
+      if (window.dataLayer && typeof window.dataLayer.push === "function") {
+        window.dataLayer.push(Object.assign({ event: "oc_" + name }, params));
+      }
+      if (window.console && window.__OC_DEBUG__) console.log("[track]", name, params);
+    } catch (e) { /* 계측 실패가 사용자 흐름을 막지 않게 */ }
+  }
+
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest("[data-track]");
+    if (!el) return;
+    var name = el.getAttribute("data-track");
+    var params = {};
+    if (el.dataset.channel) params.channel = el.dataset.channel;
+    if (el.dataset.cta) params.cta = el.dataset.cta;
+    if (el.dataset.tab) params.tab = el.dataset.tab;
+    track(name, params);
+  });
+
+  /* =========================================================
+     UTM 수집 (값이 없으면 direct)
+     ========================================================= */
+  var utmKeys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+  (function readUtm() {
+    var q = new URLSearchParams(window.location.search);
+    utmKeys.forEach(function (k) {
+      var input = document.querySelector('input[name="' + k + '"]');
+      if (!input) return;
+      var v = (q.get(k) || "").trim();
+      input.value = v || "direct";
+    });
+    var lv = document.querySelector('input[name="landing_version"]');
+    if (lv) lv.value = (q.get("landing_version") || "v1").trim();
+    var lu = document.querySelector('input[name="landing_url"]');
+    if (lu) lu.value = window.location.pathname + (window.location.search ? "" : "");
+  })();
+
+  /* =========================================================
+     스크롤 등장
+     ========================================================= */
+  (function reveal() {
+    var items = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) {
+      items.forEach(function (el) { el.classList.add("is-in"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-in");
+        io.unobserve(entry.target);
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    items.forEach(function (el) { io.observe(el); });
+  })();
+
+  /* =========================================================
+     포트폴리오 탭
+     ========================================================= */
+  (function tabs() {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    if (!tabs.length) return;
+    function activate(tab) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        var panel = document.getElementById(t.getAttribute("aria-controls"));
+        if (panel) panel.hidden = !on;
+      });
+      track("ViewPortfolio", { tab: tab.dataset.tab });
+    }
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener("click", function () { activate(tab); });
+      tab.addEventListener("keydown", function (e) {
+        var next = null;
+        if (e.key === "ArrowRight") next = tabs[(i + 1) % tabs.length];
+        if (e.key === "ArrowLeft") next = tabs[(i - 1 + tabs.length) % tabs.length];
+        if (next) { e.preventDefault(); next.focus(); activate(next); }
+      });
+    });
+  })();
+
+  /* =========================================================
+     라이트박스
+     ========================================================= */
+  (function lightbox() {
+    var box = document.getElementById("lightbox");
+    var img = document.getElementById("lbImg");
+    var title = document.getElementById("lbTitle");
+    var tag = document.getElementById("lbTag");
+    var lastFocus = null;
+    var list = [];
+    var idx = 0;
+
+    function collect() {
+      list = Array.prototype.slice.call(document.querySelectorAll("[data-lightbox]")).filter(function (el) {
+        return !el.closest("[hidden]");
+      });
+    }
+    function show(i) {
+      if (!list.length) return;
+      idx = (i + list.length) % list.length;
+      var el = list[idx];
+      var src = el.querySelector("img").getAttribute("src");
+      img.src = src;
+      img.alt = el.getAttribute("data-title") || "작업물";
+      title.textContent = el.getAttribute("data-title") || "";
+      tag.textContent = "· " + (el.getAttribute("data-tag") || "");
+      box.querySelector(".lightbox__scroll").scrollTop = 0;
+    }
+    function open(el) {
+      collect();
+      lastFocus = el;
+      show(list.indexOf(el));
+      box.classList.add("is-on");
+      document.body.style.overflow = "hidden";
+      document.getElementById("lbClose").focus();
+    }
+    function close() {
+      box.classList.remove("is-on");
+      document.body.style.overflow = "";
+      if (lastFocus) lastFocus.focus();
+    }
+    document.addEventListener("click", function (e) {
+      var work = e.target.closest("[data-lightbox]");
+      if (work) { open(work); return; }
+    });
+    document.getElementById("lbClose").addEventListener("click", close);
+    document.getElementById("lbPrev").addEventListener("click", function () { show(idx - 1); });
+    document.getElementById("lbNext").addEventListener("click", function () { show(idx + 1); });
+    box.addEventListener("click", function (e) { if (e.target === box) close(); });
+    document.addEventListener("keydown", function (e) {
+      if (!box.classList.contains("is-on")) return;
+      if (e.key === "Escape") close();
+      if (e.key === "ArrowLeft") show(idx - 1);
+      if (e.key === "ArrowRight") show(idx + 1);
+    });
+  })();
+
+  /* =========================================================
+     FAQ 아코디언 (한 번에 하나)
+     ========================================================= */
+  (function faq() {
+    var buttons = Array.prototype.slice.call(document.querySelectorAll(".faq__q"));
+    buttons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var open = btn.getAttribute("aria-expanded") === "true";
+        buttons.forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
+        if (!open) {
+          btn.setAttribute("aria-expanded", "true");
+          track("FAQOpen", { question: btn.dataset.faq });
+        }
+      });
+    });
+  })();
+
+  /* =========================================================
+     서비스 카드 → 폼 프리필
+     ========================================================= */
+  (function services() {
+    var cards = Array.prototype.slice.call(document.querySelectorAll(".service"));
+    var form = document.getElementById("leadForm");
+    var toast = document.getElementById("toast");
+    var toastTimer = null;
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("is-on");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toast.classList.remove("is-on"); }, 2200);
+    }
+
+    var jumped = false;
+    cards.forEach(function (card) {
+      card.addEventListener("click", function () {
+        var name = card.getAttribute("data-service");
+        var input = form ? form.querySelector('input[name="project"][value="' + name + '"]') : null;
+        if (input) {
+          input.checked = !input.checked;
+          card.classList.toggle("is-selected", input.checked);
+          var chip = input.closest("label");
+          if (chip) chip.classList.toggle("is-on", input.checked);
+          showToast(input.checked ? "‘" + name + "’ 상담 신청서에 담았습니다" : "‘" + name + "’ 선택을 해제했습니다");
+        }
+        track("ServiceSelect", { service: name });
+        // 첫 선택에만 신청서로 이동 (여러 개 고를 때 화면이 튀지 않게)
+        var contact = document.getElementById("contact");
+        if (!jumped && contact) {
+          jumped = true;
+          setTimeout(function () { contact.scrollIntoView({ behavior: "smooth", block: "start" }); }, 220);
+          if (input) setTimeout(function () { input.focus({ preventScroll: true }); }, 760);
+        }
+      });
+    });
+
+    // 폼에서 직접 체크를 풀거나 켜면 카드·칩 상태 동기화
+    if (form) {
+      form.addEventListener("change", function (e) {
+        if (e.target.name !== "project") return;
+        var card = cards.filter(function (c) { return c.getAttribute("data-service") === e.target.value; })[0];
+        if (card) card.classList.toggle("is-selected", e.target.checked);
+        var chip = e.target.closest("label");
+        if (chip) chip.classList.toggle("is-on", e.target.checked);
+      });
+      form.addEventListener("focusin", function (e) {
+        var chip = e.target.closest(".chips label");
+        if (chip) chip.classList.add("is-focus");
+      });
+      form.addEventListener("focusout", function (e) {
+        var chip = e.target.closest(".chips label");
+        if (chip) chip.classList.remove("is-focus");
+      });
+      // 서비스 카드로 체크된 칩도 표시 유지
+      var syncChips = function () {
+        form.querySelectorAll('input[name="project"]').forEach(function (i) {
+          var chip = i.closest("label");
+          if (chip) chip.classList.toggle("is-on", i.checked);
+        });
+      };
+      form.addEventListener("change", syncChips);
+      syncChips();
+    }
+  })();
+
+  /* =========================================================
+     모바일 하단 CTA — 상담 섹션에 닿으면 숨김
+     ========================================================= */
+  (function mobileCta() {
+    var bar = document.getElementById("mobileCta");
+    var contact = document.getElementById("contact");
+    var finalSec = document.getElementById("final");
+    if (!bar || !contact || !("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.target === contact || entry.target === finalSec) {
+          bar.classList.toggle("is-hidden", entry.isIntersecting);
+        }
+      });
+    }, { threshold: 0.06 });
+    io.observe(contact);
+    if (finalSec) io.observe(finalSec);
+  })();
+
+  /* =========================================================
+     검토 메모 토글 (배포 전 체크용 / 확정 후 제거 가능)
+     ========================================================= */
+  (function review() {
+    var btn = document.getElementById("reviewToggle");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var on = document.body.classList.toggle("review-mode");
+      btn.classList.toggle("is-on", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  })();
+
+  /* =========================================================
+     문의폼 제출
+     - Google Form에는 CORS 응답이 없으므로 hidden iframe POST 사용
+     - 응답 기록은 Google Form/시트에서 확인
+     ========================================================= */
+  (function leadForm() {
+    var form = document.getElementById("leadForm");
+    var status = form ? form.querySelector(".form__status") : null;
+    var button = form ? form.querySelector(".form__submit") : null;
+    var success = document.getElementById("successPanel");
+    if (!form) return;
+
+    var iframeName = "oc_form_target";
+    var iframe = document.createElement("iframe");
+    iframe.name = iframeName;
+    iframe.setAttribute("title", "문의 전송");
+    iframe.style.cssText = "position:absolute;width:0;height:0;border:0;visibility:hidden";
+    document.body.appendChild(iframe);
+
+    var started = false;
+    form.addEventListener("focusin", function () {
+      if (started) return;
+      started = true;
+      track("FormStart", {});
+    });
+
+    function setError(msg) {
+      status.textContent = msg;
+      status.classList.add("is-error");
+    }
+
+    function onSuccess() {
+      track("Lead", { content_name: "landing", landing_version: form.elements.landing_version.value });
+      form.hidden = true;
+      if (success) {
+        success.classList.add("is-on");
+        success.focus();
+      }
+      window.scrollTo({ top: Math.max(0, success.getBoundingClientRect().top + window.pageYOffset - 100), behavior: "smooth" });
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      status.textContent = "";
+      status.classList.remove("is-error");
+
+      // 필수값 검증
+      var brand = form.elements.brand.value.trim();
+      var phone = form.elements.phone.value.trim();
+      var message = form.elements.message.value.trim();
+      var consent = form.elements.privacy_consent.checked;
+      var projects = Array.prototype.slice.call(form.querySelectorAll('input[name="project"]:checked')).map(function (i) { return i.value; });
+
+      if (!brand) { setError("회사명(브랜드명)을 입력해 주세요."); form.elements.brand.focus(); return; }
+      if (!phone) { setError("연락처를 입력해 주세요."); form.elements.phone.focus(); return; }
+      if (!/^[0-9+\-\s()]{7,}$/.test(phone)) { setError("연락처 형식을 확인해 주세요."); form.elements.phone.focus(); return; }
+      if (!projects.length) { setError("원하시는 프로젝트를 하나 이상 선택해 주세요."); return; }
+      if (!message) { setError("문의 내용을 적어 주세요."); form.elements.message.focus(); return; }
+      if (!consent) { setError("개인정보 수집·이용에 동의해 주세요."); form.elements.privacy_consent.focus(); return; }
+
+      // 전송용 히든 폼 구성
+      var post = document.createElement("form");
+      post.method = "POST";
+      post.action = FORM.action;
+      post.target = iframeName;
+      post.style.display = "none";
+
+      function add(name, value) {
+        var input = document.createElement("input");
+        input.type = "hidden";
+        input.name = name;
+        input.value = value;
+        post.appendChild(input);
+      }
+
+      add(FORM.entry.brand, brand);
+      add(FORM.entry.name, form.elements.name.value.trim());
+      add(FORM.entry.phone, phone);
+      add(FORM.entry.email, form.elements.email.value.trim());
+      add(FORM.entry.message, message);
+      add(FORM.entry.route, form.elements.route.value.trim());
+
+      projects.forEach(function (p) {
+        if (p === "기타") {
+          add(FORM.entry.project, "__other_option__");
+          add(FORM.entry.project + ".other_option_response", "기타");
+        } else {
+          add(FORM.entry.project, p);
+        }
+      });
+
+      add(FORM.entry.privacy_consent, "동의");
+      ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "landing_version", "landing_url"].forEach(function (k) {
+        add(FORM.entry[k], form.elements[k].value);
+      });
+
+      document.body.appendChild(post);
+
+      var done = false;
+      iframe.onload = function () {
+        if (done) return;
+        done = true;
+        post.remove();
+        button.disabled = false;
+        button.textContent = originalText;
+        onSuccess();
+      };
+
+      var originalText = button.textContent;
+      button.disabled = true;
+      button.textContent = "전송 중...";
+      status.textContent = "";
+
+      post.submit();
+
+      // 응답 페이지가 로드되지 않는 환경 대비 (기록 여부는 시트에서 확인)
+      setTimeout(function () {
+        if (done) return;
+        done = true;
+        post.remove();
+        button.disabled = false;
+        button.textContent = originalText;
+        onSuccess();
+      }, 6000);
+    });
+  })();
+
+  /* =========================================================
+     최초 진입 이벤트
+     ========================================================= */
+  track("ViewContent", { content_name: "landing", landing_version: "v1" });
+})();
+</script>
+</body>
+</html>
