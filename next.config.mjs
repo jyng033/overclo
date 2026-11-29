@@ -4,6 +4,7 @@ const nextConfig = {
     "/*": [
       "./index.html",
       "./portfolio.html",
+      "./privacy.html",
       "./robots.txt",
       "./sitemap.xml",
       "./renewal/**/*",

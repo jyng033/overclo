@@ -348,23 +348,21 @@
               <p>브랜딩부터 홈페이지, 홍보영상까지<br />오버클로 스튜디오가 직접 만들어 드립니다.</p>
             </div>
 
-            <dl class="home-contact__info">
-              <div>
-                <dt>Kakao Talk</dt>
-                <dd><a class="home-contact__quick-link" href="https://open.kakao.com/o/sYtrPnxf" target="_blank">빠른 상담 바로가기 <i aria-hidden="true"></i></a></dd>
-              </div>
-              <div>
-                <dt>Phone</dt>
-                <dd><a href="tel:01098455101">010-9845-5101 (문자전용)</a></dd>
-              </div>
-              <div>
-                <dt>Email</dt>
-                <dd><a href="mailto:Overclo51@gmail.com">Overclo51@gmail.com</a></dd>
-              </div>
-            </dl>
+            <div>
+              <nav class="home-contact__channels" aria-label="문의 채널">
+                <a class="home-contact__channel home-contact__channel--primary" href="#homeContactForm">문의폼 <span aria-hidden="true">↓</span></a>
+                <a class="home-contact__channel" href="https://open.kakao.com/o/sYtrPnxf" target="_blank" rel="noopener">카카오톡 <span aria-hidden="true">↗</span></a>
+                <a class="home-contact__channel" href="sms:01098455101?&amp;body=%5B%EC%98%A4%EB%B2%84%ED%81%B4%EB%A1%9C%5D%20%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80%20%EB%AC%B8%EC%9D%98%20%2F%20%EC%9B%90%ED%95%98%EC%8B%9C%EB%8A%94%20%EC%84%9C%EB%B9%84%EC%8A%A4%3A%20" aria-describedby="homeContactNumber">문자 <span aria-hidden="true">↗</span></a>
+                <a class="home-contact__channel" href="mailto:Overclo51@gmail.com?subject=%5B%EC%98%A4%EB%B2%84%ED%81%B4%EB%A1%9C%5D%20%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80%20%EB%AC%B8%EC%9D%98" aria-describedby="homeContactEmail">이메일 <span aria-hidden="true">↗</span></a>
+              </nav>
+              <ul class="home-contact__addresses">
+                <li id="homeContactNumber">010-9845-5101 (문자전용)</li>
+                <li id="homeContactEmail">Overclo51@gmail.com</li>
+              </ul>
+            </div>
           </div>
 
-          <form class="home-contact__form" id="homeContactForm" aria-label="Contact form">
+          <form class="home-contact__form" id="homeContactForm" method="post" aria-label="프로젝트 문의폼" tabindex="-1">
             <label class="home-contact__field">
               <span>회사명(브랜드명)<b aria-hidden="true"></b></span>
               <input type="text" name="brand" required />
@@ -388,14 +386,14 @@
             <fieldset class="home-contact__projects">
               <legend>원하시는 프로젝트를 선택해주세요.<b aria-hidden="true"></b></legend>
               <label><input type="checkbox" name="project" value="홈페이지 제작" /> 홈페이지 제작</label>
-              <label><input type="checkbox" name="project" value="" /> 제품 브랜딩</label>
+              <label><input type="checkbox" name="project" value="제품 브랜딩" /> 제품 브랜딩</label>
               <label><input type="checkbox" name="project" value="상세페이지 제작" /> 상세페이지 제작</label>
               <label><input type="checkbox" name="project" value="블로그 디자인" /> 블로그 디자인</label>
               <label><input type="checkbox" name="project" value="패키지 디자인" /> 패키지 디자인</label>
-                <label><input type="checkbox" name="project" value="홍보영상" /> 광고영상, ai영상</label>
-                <label><input type="checkbox" name="project" value="" /> 블로그 체험단, sns 바이럴광고</label>
-              <label><input type="checkbox" name="project" value="" /> 웹앱/어플리케이션 앱 제작</label>
-              <label><input type="checkbox" name="project" value="__other_option__" data-other-label="기타" /> 기타</label>
+              <label><input type="checkbox" name="project" value="광고영상/AI영상" /> 광고영상/AI영상</label>
+              <label><input type="checkbox" name="project" value="블로그 체험단·SNS 바이럴 광고" /> 블로그 체험단·SNS 바이럴 광고</label>
+              <label><input type="checkbox" name="project" value="웹앱/모바일 앱 제작" /> 웹앱/모바일 앱 제작</label>
+              <label><input type="checkbox" name="project" value="기타" /> 기타</label>
             </fieldset>
 
             <label class="home-contact__field">
@@ -408,6 +406,29 @@
               <input type="text" name="route" />
             </label>
 
+            <fieldset class="home-contact__consent">
+              <legend>개인정보 수집·이용</legend>
+              <dl id="homeContactConsentDetails">
+                <div><dt>수집 항목</dt><dd>회사명(브랜드명), 담당자명, 연락처, 이메일, 희망 서비스, 문의 내용, 유입 경로(선택), 캠페인 정보(UTM, 문의 페이지 및 버전)</dd></div>
+                <div><dt>이용 목적</dt><dd>프로젝트 상담과 견적 안내, 문의 유입 경로 분석</dd></div>
+                <div><dt>보유기간</dt><dd>접수일로부터 1년. 관계 법령에 따라 보존이 필요한 경우 해당 기간까지 보관합니다.</dd></div>
+                <div><dt>동의 거부</dt><dd>동의를 거부할 수 있습니다. 동의하지 않으면 웹 문의폼으로 접수할 수 없습니다.</dd></div>
+              </dl>
+              <label class="home-contact__consent-check">
+                <input type="checkbox" name="privacy_consent" value="동의" aria-describedby="homeContactConsentDetails" data-form-entry="entry.2136989800" required />
+                <span>개인정보 수집·이용에 동의합니다. (필수)</span>
+              </label>
+              <a href="/privacy" target="_blank" rel="noopener">개인정보처리방침</a>
+            </fieldset>
+
+            <input type="hidden" name="utm_source" value="direct" data-form-entry="entry.605794485" />
+            <input type="hidden" name="utm_medium" value="direct" data-form-entry="entry.1409320049" />
+            <input type="hidden" name="utm_campaign" value="direct" data-form-entry="entry.1335542580" />
+            <input type="hidden" name="utm_content" value="direct" data-form-entry="entry.422672465" />
+            <input type="hidden" name="utm_term" value="direct" data-form-entry="entry.1524869383" />
+            <input type="hidden" name="landing_version" value="v1" data-form-entry="entry.1553532969" />
+            <input type="hidden" name="landing_url" value="/" data-form-entry="entry.1439388305" />
+
             <button class="home-contact__submit" type="submit">제출하기</button>
             <p class="home-contact__status" aria-live="polite"></p>
           </form>
@@ -416,18 +437,19 @@
 
       <footer class="footer">
         <div class="footer__inner">
-          <nav class="footer__links" aria-label="오버클로 스튜디오 외부 링크">
+          <nav class="footer__links" aria-label="오버클로 스튜디오 관련 링크">
             <a href="https://www.instagram.com/overclo_design/" target="_blank" rel="noopener">인스타그램</a>
             <a href="https://brunch.co.kr/@5c1e77d461614ab?tab=info" target="_blank" rel="noopener">브런치</a>
             <a href="https://open.kakao.com/o/sYtrPnxf" target="_blank" rel="noopener">카카오채널</a>
             <a href="https://www.youtube.com/@%EC%98%A4%EB%B0%8D%EB%B0%8DAI" target="_blank" rel="noopener">유튜브</a>
+            <a href="/privacy">개인정보처리방침</a>
           </nav>
           <address class="footer__business" aria-label="오버클로 스튜디오 사업자 정보">
             <span>상호명: 오버클로 스튜디오</span>
             <span>대표자: 최수현</span>
             <span>사업자등록번호: 361-67-00626</span>
             <span>주소: 대전광역시 유성구 와룡로 136번길</span>
-            <a href="tel:010-9845-5101">대표 전화: 010-9845-5101</a>
+            <a href="sms:01098455101">문자 문의: 010-9845-5101</a>
             <a href="mailto:Overclo51@gmail.com">이메일: Overclo51@gmail.com</a>
           </address>
           <p class="footer__copy">
@@ -487,14 +509,21 @@
           message: "entry.911862151",
           route: "entry.477834280",
         };
+        const submitButton = form.querySelector(".home-contact__submit");
+        const status = form.querySelector(".home-contact__status");
+        const query = new URLSearchParams(window.location.search);
+
+        form.querySelectorAll('input[name^="utm_"]').forEach((input) => {
+          input.value = query.get(input.name)?.trim() || "direct";
+        });
+        form.elements.landing_url.value = window.location.pathname;
 
         form.addEventListener("submit", (event) => {
           event.preventDefault();
+          if (submitButton.disabled || !form.reportValidity()) return;
 
           const rawData = new FormData(form);
           const submitData = new FormData();
-          const submitButton = form.querySelector(".home-contact__submit");
-          const status = form.querySelector(".home-contact__status");
           const originalText = submitButton.textContent;
           const selectedProjects = rawData.getAll("project");
 
@@ -510,11 +539,18 @@
           submitData.append(ENTRY.message, String(rawData.get("message") || "").trim());
           submitData.append(ENTRY.route, String(rawData.get("route") || "").trim());
 
-          selectedProjects.forEach((project) => {
-            submitData.append(ENTRY.project, project);
-            if (project === "__other_option__") {
-              submitData.append(`${ENTRY.project}.other_option_response`, "기타");
+          // Google Form의 직접 입력형 기타 응답은 값과 입력 내용을 함께 받습니다.
+          for (const project of selectedProjects) {
+            if (project === "기타") {
+              submitData.append(ENTRY.project, "__other_option__");
+              submitData.append(`${ENTRY.project}.other_option_response`, project);
+            } else {
+              submitData.append(ENTRY.project, project);
             }
+          }
+
+          form.querySelectorAll('[data-form-entry^="entry."]').forEach((input) => {
+            submitData.append(input.dataset.formEntry, rawData.get(input.name) ?? "");
           });
 
           submitButton.textContent = "전송 중...";
