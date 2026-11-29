@@ -366,22 +366,22 @@
           <form class="home-contact__form" id="homeContactForm" method="post" aria-label="프로젝트 문의폼" tabindex="-1">
             <label class="home-contact__field">
               <span>회사명(브랜드명)<b aria-hidden="true"></b></span>
-              <input type="text" name="brand" required />
+              <input type="text" name="brand" autocomplete="organization" required />
             </label>
 
             <label class="home-contact__field">
-              <span>담당자명<b aria-hidden="true"></b></span>
-              <input type="text" name="name" required />
+              <span>담당자명 (선택)</span>
+              <input type="text" name="name" autocomplete="name" />
             </label>
 
             <label class="home-contact__field">
               <span>연락처<b aria-hidden="true"></b></span>
-              <input type="tel" name="phone" required />
+              <input type="tel" name="phone" autocomplete="tel" placeholder="예 010-1234-5678" required />
             </label>
 
             <label class="home-contact__field">
               <span>이메일<b aria-hidden="true"></b></span>
-              <input type="email" name="email" required />
+              <input type="email" name="email" autocomplete="email" required />
             </label>
 
             <fieldset class="home-contact__projects">
@@ -398,8 +398,8 @@
             </fieldset>
 
             <label class="home-contact__field">
-              <span>의뢰 내용을 자유롭게 작성해주세요.<b aria-hidden="true"></b></span>
-              <textarea name="message" rows="3" required></textarea>
+              <span>의뢰 내용을 자유롭게 작성해주세요. (선택)</span>
+              <textarea name="message" rows="3"></textarea>
             </label>
 
             <label class="home-contact__field">
@@ -410,25 +410,25 @@
             <fieldset class="home-contact__consent">
               <legend>개인정보 수집·이용</legend>
               <dl id="homeContactConsentDetails">
-                <div><dt>수집 항목</dt><dd>회사명(브랜드명), 담당자명, 연락처, 이메일, 희망 서비스, 문의 내용, 유입 경로(선택), 캠페인 정보(UTM, 문의 페이지 및 버전)</dd></div>
+                <div><dt>수집 항목</dt><dd>회사명(브랜드명), 연락처, 이메일, 희망 서비스, 캠페인 정보(UTM, 문의 페이지 및 버전). 담당자명, 문의 내용, 유입 경로는 선택입니다.</dd></div>
                 <div><dt>이용 목적</dt><dd>프로젝트 상담과 견적 안내, 문의 유입 경로 분석</dd></div>
                 <div><dt>보유기간</dt><dd>접수일로부터 1년. 관계 법령에 따라 보존이 필요한 경우 해당 기간까지 보관합니다.</dd></div>
                 <div><dt>동의 거부</dt><dd>동의를 거부할 수 있습니다. 동의하지 않으면 웹 문의폼으로 접수할 수 없습니다.</dd></div>
               </dl>
               <label class="home-contact__consent-check">
-                <input type="checkbox" name="privacy_consent" value="동의" aria-describedby="homeContactConsentDetails" data-form-entry="entry.2136989800" required />
+                <input type="checkbox" name="privacy_consent" value="동의" aria-describedby="homeContactConsentDetails" required />
                 <span>개인정보 수집·이용에 동의합니다. (필수)</span>
               </label>
               <a href="/privacy" target="_blank" rel="noopener">개인정보처리방침</a>
             </fieldset>
 
-            <input type="hidden" name="utm_source" value="direct" data-form-entry="entry.605794485" />
-            <input type="hidden" name="utm_medium" value="direct" data-form-entry="entry.1409320049" />
-            <input type="hidden" name="utm_campaign" value="direct" data-form-entry="entry.1335542580" />
-            <input type="hidden" name="utm_content" value="direct" data-form-entry="entry.422672465" />
-            <input type="hidden" name="utm_term" value="direct" data-form-entry="entry.1524869383" />
-            <input type="hidden" name="landing_version" value="v1" data-form-entry="entry.1553532969" />
-            <input type="hidden" name="landing_url" value="/" data-form-entry="entry.1439388305" />
+            <input type="hidden" name="utm_source" value="direct" />
+            <input type="hidden" name="utm_medium" value="direct" />
+            <input type="hidden" name="utm_campaign" value="direct" />
+            <input type="hidden" name="utm_content" value="direct" />
+            <input type="hidden" name="utm_term" value="direct" />
+            <input type="hidden" name="landing_version" value="v1" />
+            <input type="hidden" name="landing_url" value="/" />
 
             <button class="home-contact__submit" type="submit">제출하기</button>
             <p class="home-contact__status" aria-live="polite"></p>
@@ -499,33 +499,31 @@
         const form = document.getElementById("homeContactForm");
         if (!form) return;
 
-        const GOOGLE_FORM_URL =
-          "https://docs.google.com/forms/d/e/1FAIpQLScAx_S1mUqAah4lCHf_cWqYDaqWPwYMrz6y2z48mMWDA74tMg/formResponse";
-        const ENTRY = {
-          brand: "entry.1648909042",
-          name: "entry.1029724008",
-          phone: "entry.595797541",
-          email: "entry.1463977824",
-          project: "entry.1844343421",
-          message: "entry.911862151",
-          route: "entry.477834280",
-        };
         const submitButton = form.querySelector(".home-contact__submit");
         const status = form.querySelector(".home-contact__status");
         const query = new URLSearchParams(window.location.search);
+        const phone = form.elements.phone;
+        const unconfirmedMessage = "접수 여부를 확인하지 못했습니다. 카카오톡이나 문자로 접수 여부를 확인해 주세요.";
 
         form.querySelectorAll('input[name^="utm_"]').forEach((input) => {
           input.value = query.get(input.name)?.trim() || "direct";
         });
         form.elements.landing_url.value = window.location.pathname;
 
-        form.addEventListener("submit", (event) => {
+        const validatePhone = () => {
+          const value = phone.value.trim();
+          const digits = value.replace(/\D/g, "");
+          const valid = /^\+?[\d\s().-]+$/.test(value) && /^\d{8,15}$/.test(digits);
+          phone.setCustomValidity(!value || valid ? "" : "연락처는 숫자 8~15자리로 입력해 주세요.");
+        };
+        phone.addEventListener("input", validatePhone);
+
+        form.addEventListener("submit", async (event) => {
           event.preventDefault();
+          validatePhone();
           if (submitButton.disabled || !form.reportValidity()) return;
 
           const rawData = new FormData(form);
-          const submitData = new FormData();
-          const originalText = submitButton.textContent;
           const selectedProjects = rawData.getAll("project");
 
           if (!selectedProjects.length) {
@@ -533,47 +531,34 @@
             return;
           }
 
-          submitData.append(ENTRY.brand, String(rawData.get("brand") || "").trim());
-          submitData.append(ENTRY.name, String(rawData.get("name") || "").trim());
-          submitData.append(ENTRY.phone, String(rawData.get("phone") || "").trim());
-          submitData.append(ENTRY.email, String(rawData.get("email") || "").trim());
-          submitData.append(ENTRY.message, String(rawData.get("message") || "").trim());
-          submitData.append(ENTRY.route, String(rawData.get("route") || "").trim());
-
-          // Google Form의 직접 입력형 기타 응답은 값과 입력 내용을 함께 받습니다.
-          for (const project of selectedProjects) {
-            if (project === "기타") {
-              submitData.append(ENTRY.project, "__other_option__");
-              submitData.append(`${ENTRY.project}.other_option_response`, project);
-            } else {
-              submitData.append(ENTRY.project, project);
-            }
-          }
-
-          form.querySelectorAll('[data-form-entry^="entry."]').forEach((input) => {
-            submitData.append(input.dataset.formEntry, rawData.get(input.name) ?? "");
-          });
-
+          const submitData = { ...Object.fromEntries(rawData), project: selectedProjects };
+          const originalText = submitButton.textContent;
           submitButton.textContent = "전송 중...";
           submitButton.disabled = true;
           status.textContent = "";
 
-          fetch(GOOGLE_FORM_URL, {
-            method: "POST",
-            body: submitData,
-            mode: "no-cors",
-          })
-            .then(() => {
-              status.textContent = "문의가 전송되었습니다. 빠른 시일 내에 연락드리겠습니다.";
-              form.reset();
-            })
-            .catch(() => {
-              status.textContent = "전송 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.";
-            })
-            .finally(() => {
-              submitButton.textContent = originalText;
-              submitButton.disabled = false;
+          try {
+            const response = await fetch("/api/contact", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(submitData),
             });
+            const result = await response.json();
+            if (!response.ok || result.accepted !== true) {
+              status.textContent = result.message || unconfirmedMessage;
+              return;
+            }
+          } catch {
+            status.textContent = unconfirmedMessage;
+            return;
+          } finally {
+            submitButton.textContent = originalText;
+            submitButton.disabled = false;
+          }
+
+          form.reset();
+          status.textContent = "문의가 접수되었습니다. 영업일 기준 24시간 이내에 회신하겠습니다.";
+          (window.dataLayer ||= []).push({ event: "generate_lead" });
         });
       })();
     </script>
