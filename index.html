@@ -368,6 +368,13 @@
           </div>
 
           <form class="home-contact__form" id="homeContactForm" method="post" aria-label="프로젝트 문의폼" tabindex="-1">
+            <div class="home-contact__honeypot" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;" aria-hidden="true">
+              <label>
+                홈페이지 주소
+                <input type="text" name="company_url" tabindex="-1" autocomplete="off" />
+              </label>
+            </div>
+
             <label class="home-contact__field">
               <span>회사명(브랜드명)<b aria-hidden="true"></b></span>
               <input type="text" name="brand" autocomplete="organization" required />
@@ -543,6 +550,9 @@
         const form = document.getElementById("homeContactForm");
         if (!form) return;
 
+        // 봇이 폼을 열지 않고 바로 제출하는지 판별할 때 쓰는 로드 시각입니다.
+        const formLoadedAt = Date.now();
+
         const submitButton = form.querySelector(".home-contact__submit");
         const status = form.querySelector(".home-contact__status");
         const query = new URLSearchParams(window.location.search);
@@ -575,7 +585,11 @@
             return;
           }
 
-          const submitData = { ...Object.fromEntries(rawData), project: selectedProjects };
+          const submitData = {
+            ...Object.fromEntries(rawData),
+            project: selectedProjects,
+            form_loaded_at: String(formLoadedAt),
+          };
           const originalText = submitButton.textContent;
           submitButton.textContent = "전송 중...";
           submitButton.disabled = true;
