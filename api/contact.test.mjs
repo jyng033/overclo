@@ -234,6 +234,24 @@ const legitCases = [
     }),
   },
   {
+    label: "9개 프로젝트 전부 선택 + 점 2개 gmail",
+    payload: submission({
+      brand: "오버클로 협업사",
+      phone: "010-2222-3333",
+      email: "kim.lee.park@gmail.com",
+      project: ALL_PROJECTS,
+    }),
+  },
+  {
+    label: "9개 프로젝트 전부 선택 + 숫자가 들어간 브랜드명(Cafe24Official)",
+    payload: submission({
+      brand: "Cafe24Official",
+      phone: "070-1234-5678",
+      email: "help@cafe24.com",
+      project: ALL_PROJECTS,
+    }),
+  },
+  {
     label: "긴 영문 브랜드명 (Kakao Ventures Labs)",
     payload: submission({
       brand: "Kakao Ventures Labs",
@@ -263,6 +281,27 @@ for (const { label, payload } of legitCases) {
     }
   });
 }
+
+test("9개 전체 선택 + 글자·숫자가 뒤섞인 무작위 브랜드명도 차단", async () => {
+  const mock = installFetchMock();
+  try {
+    const response = await POST(
+      request(
+        submission({
+          brand: "Xk29fLmQ7pZr",
+          phone: "010-1111-2222",
+          email: "abc@gmail.com",
+          project: ALL_PROJECTS,
+        }),
+      ),
+    );
+    assert.equal(response.status, 200);
+    assert.equal((await response.json()).accepted, true);
+    assert.equal(mock.calls.length, 0);
+  } finally {
+    mock.restore();
+  }
+});
 
 test("필수값이 빠진 정상 요청은 기존처럼 422", async () => {
   const mock = installFetchMock();

@@ -132,15 +132,19 @@ export function detectSpam({ fields, projects, companyUrl, formLoadedAt, now = D
   if (gmailLocalDotCount(fields.email) >= GMAIL_LOCAL_DOT_LIMIT) return "gmail_dotted_local";
   if (looksLikeForeignTenDigitNumber(fields.phone)) return "phone_not_korean";
 
-  // 9개 프로젝트를 전부 고르는 제출은 사람에게도 드물게 있습니다.
+  // 9개 프로젝트를 전부 고르는 제출은 사람에게도 드물게 있습니다(전체 리뉴얼 문의).
   // 그 자체로는 차단하지 않고, 아래 보조 신호가 겹칠 때만 차단합니다.
   if (projects.length === PROJECTS.size) {
-    if (gmailLocalDotCount(fields.email) >= 2) return "all_projects_dotted_gmail";
     if (findRandomToken(fields, RANDOM_TOKEN.weak)) return "all_projects_random_token";
-    const mixedId = TEXT_FIELDS.slice(0, 2).some(
-      (name) => /^[A-Za-z0-9]{10,}$/.test(fields[name]) && /\d/.test(fields[name]) && /[A-Za-z]/.test(fields[name]),
+    // 예: Xk29fLmQ7pZr (글자·숫자가 섞이고 대소문자·숫자가 여러 번 뒤바뀐 한 단어)
+    const looksLikeRandomId = TEXT_FIELDS.slice(0, 2).some(
+      (name) =>
+        /^[A-Za-z0-9]{10,}$/.test(fields[name]) &&
+        (fields[name].match(/[A-Z]/g) || []).length >= 3 &&
+        (fields[name].match(/[a-z]/g) || []).length >= 3 &&
+        /\d/.test(fields[name]),
     );
-    if (mixedId) return "all_projects_mixed_id";
+    if (looksLikeRandomId) return "all_projects_random_id";
   }
 
   return null;
